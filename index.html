@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="id">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2F6B3A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCECE0',
+        'on-primary-container': '#135224',
+        'secondary': '#C8693A',
+        'on-secondary': '#351000',
+        'secondary-dark': '#9A4619',
+        'on-secondary-dark': '#FFFFFF',
+        'secondary-container': '#FFEDE6',
+        'on-secondary-container': '#571F00',
+        'surface': '#FAF8F3',
+        'on-surface': '#1F2937',
+        'on-surface-variant': '#474744',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1EC',
+        'surface-container': '#E9E7E0',
+        'surface-container-high': '#E4E2DD',
+        'outline': '#777773',
+        'outline-variant': '#D5D3CC',
+        'success': '#1F6E3D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section': '56px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+
+  <title>Beranda — Kalurahan Giripanggung</title>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="block lg:hidden">
+<div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header (Mobile 390px) -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <a href="#beranda" class="flex items-center gap-gutter-sm min-h-[44px]">
+          <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L4 8V13C4 17.5 7.4 21.5 12 22.5C16.6 21.5 20 17.5 20 13V8L12 3Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M8 15C9.5 12.5 11.5 11.5 12 8C12.5 11.5 14.5 12.5 16 15" stroke="#FFDBCC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M7 17.5H17" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Kalurahan Giripanggung</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tepus, Gunungkidul</span>
+          </div>
+        </a>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-gutter-sm rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Mobile Navigation -->
+      <nav id="mobile-nav-drawer" aria-label="Navigasi utama" class="hidden border-t border-outline-variant bg-surface-container-lowest px-page-margin py-gutter-md">
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#beranda" class="flex items-center min-h-[44px] px-gutter-md rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">Beranda</a></li>
+          <li><a href="#profil-desa" class="flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-lg">Profil Desa</a></li>
+          <li><a href="#peta-digital" class="flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-lg">Peta Digital</a></li>
+          <li><a href="#produk-umkm" class="flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-lg">Produk UMKM</a></li>
+          <li><a href="#potensi-wisata" class="flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-lg">Potensi &amp; Wisata</a></li>
+          <li><a href="#berita" class="flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-lg">Berita</a></li>
+          <li><a href="#kontak" class="flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-lg">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="beranda" class="flex-1 flex flex-col gap-section-sm pb-section">
+
+      <!-- Hero Section -->
+      <section class="relative w-full min-h-[420px] flex items-end overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVIU_5Yf7NtsUu8DNEYVzl9OsDkKQ2sTHlxw7lmzzpRu3n_dIg1IojF0n9KQtz17jZ79kiI3etoA65qL5w8xmyjJUg7y-aE-lyQXjc1K3qyP1nLjO_hawnr5EVvIbVeNi5pocSZPA_fXfIW1fYeaqadtKK8e-tTuRL5M_LHh3jnJ9rBhLGFM7oM5iemninESiwHDyJrwo-mGrDVNcwmffUAoKaWBFNo6ihAB52uv8XoLYjbtECvdvYWOTDmA" alt="Pemandangan sawah hijau dan perbukitan karst Kalurahan Giripanggung pada pagi hari" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/65 to-on-surface/35" aria-hidden="true"></div>
+        <div class="relative z-10 w-full px-page-margin py-gutter-xl flex flex-col gap-gutter-md">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-primary text-balance">Selamat Datang di Kalurahan Giripanggung</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-surface text-pretty">
+            Desa agraris yang asri di Kapanewon Tepus, Gunungkidul. Temukan layanan warga, peta digital padukuhan, dan produk unggulan UMKM lokal.
+          </p>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="#peta-preview" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">map</span>
+              <span data-design-text-token="label-lg">Jelajahi Peta Desa</span>
+            </a>
+            <!-- COMPONENT: button-secondary -->
+            <a href="#umkm-unggulan" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-md bg-surface-container-lowest text-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+              <span data-design-text-token="label-lg">Lihat Produk UMKM</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Stats Bar -->
+      <section aria-label="Statistik singkat Kalurahan Giripanggung" class="px-page-margin">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">6.482</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Jumlah Penduduk</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">14</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Jumlah Padukuhan</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">18,45 km²</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Luas Wilayah</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant shadow-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">128</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">UMKM Terdaftar</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Village Announcement Banner -->
+      <section aria-label="Pengumuman desa" class="px-page-margin">
+        <div class="bg-secondary-container text-on-secondary-container rounded-lg p-gutter-md border border-outline-variant flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-[24px] shrink-0 mt-0.5 text-secondary-dark" aria-hidden="true">campaign</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-secondary-container">Pengumuman Kalurahan</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary-container text-pretty">
+              Pelayanan administrasi kependudukan dan penyaluran pupuk subsidi tahap II dilaksanakan pada Minggu, 18 Mei 2025 pukul 08.00–13.00 WIB di Balai Kalurahan Giripanggung.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tentang Desa -->
+      <section class="px-page-margin flex flex-col gap-gutter-md">
+        <div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIQFOuhaUFgh_QKCwbdSFRqNIBu3TPGKoIQLx_V9LE_yPxaAaXZlk_3G5ZU_qofkComQAFrfvWvyA78HY-lXcKZqa71Z6e5RrHSuyRr7Ik7zm694oNTTho08-f8NuM6yonaFoxK9QCPIoFrI5QrJ_GncOLKzrM_oENG9Za4jOsPUmD7jNNW0i9Xwljoa851eoUVKHqiSuwcqEcfN5dTAYu8w8bjtHYMdw2o8oRE-Td5OicFr5sqQ" alt="Pendopo Balai Kalurahan Giripanggung dan kegiatan warga" class="w-full aspect-[4/3] object-cover">
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tentang Kalurahan Giripanggung</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Terletak di perbukitan karst Kapanewon Tepus, Giripanggung dikenal dengan kerukunan warga di 14 padukuhan, lahan pertanian tadah hujan yang produktif, serta kekayaan tradisi budaya Rasulan.
+            </p>
+            <div>
+              <a href="#profil-desa" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-on-primary-container">
+                <span data-design-text-token="label-lg">Selengkapnya</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured UMKM Products -->
+      <section id="umkm-unggulan" class="px-page-margin flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Produk UMKM Unggulan</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Olahan pangan dan kerajinan tangan langsung dari warga Giripanggung.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <!-- Product 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyoRcAv_U3pL9Eu4BRFLo6CmfhKr_g2P5ZT4d9sIYBXn-ovUaU2KaPC3BavdyL2t58LYu_TFPY0AwAWcKxgXc5CFyvr80Fsfl-kWCUEjHD6kiTVmtccgZ2x1y5xNQ3KCUYSwpYyOfR7XtnGdNO2J964I630t37vthX667BNn32wXsWCX1i8TBH8rp0rZuGe7KLovXejGWI2QGI9eBpHIiTiTEG0Ryk3beJZ2DmLb7jDVjxLDw" alt="Tiwul Ayu Mbok Sari" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">Padukuhan Klepu</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Tiwul Ayu Mbok Sari</h3>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 15.000 / besek</p>
+              </header>
+              <footer class="pt-gutter-xs">
+                <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20Tiwul%20Ayu%20Mbok%20Sari" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md">Pesan via WhatsApp</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFzaDYJ__iHyu1XSXeYT9jTrhGBN25BbIrC-PBffxKwvdrtAXXis5njpzIXbyQ8m1_KicZAn2btGP0np5TzztkJebjWoOhsD_Yuq8k4oGSLfxph2w7SyMESacm_ekzlPhhNfHKbbKi-Lpg-mQO2wGGr4LHjS3FJ9Qg52_HF1295Q14ttGcNdYDfcGEPHkZa2twSvIICEf0Z6VOP5U1tYQVwB_6q-fhbAceFlkscp06oQK6nBS1RQ" alt="Anyaman Bambu Pak Darmo" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">Padukuhan Regedeg</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Anyaman Bambu Pak Darmo</h3>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 45.000 / buah</p>
+              </header>
+              <footer class="pt-gutter-xs">
+                <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20Anyaman%20Bambu%20Pak%20Darmo" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md">Pesan via WhatsApp</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa-JqNUB11dS8ThUtx_iRtvmsHdLtceqhOoC_pZLD3b4ZMeAasIbAYp1Cgl9lxLJVBgr1BgeLsOgnvcTXr3PCAidduKJiO5UvPfk9_bKH9dDxxGEVzWnS3yn6UOFBxxKW5KblXQNL2WX6ard0aUG_T-Cni-oglgLP8KgLNV_xixYKlP1NjcQQK4FNswK1fh6tLbklIhlpIdvhJVJJzIT3etiQQysaRePBIp8x8njW_v3JxmA" alt="Madu Hutan Gunungkidul" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">Padukuhan Bolang</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Madu Hutan Gunungkidul</h3>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 85.000 / 350 ml</p>
+              </header>
+              <footer class="pt-gutter-xs">
+                <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20Madu%20Hutan%20Gunungkidul" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md">Pesan via WhatsApp</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI421yOx3Utf6QQYHzDk0xoYTz5ArjqR8bAjs9T1cqOsl-ZQMnItBmhTp7MqzPpMaLQuYjx3IduOq1c8XZUtlZAoh8o1CBUF6-UscycESjzndYZatv66lxp_EHBf5I9Xazjbc6SfvSwsoOIayhclf_tR5d6PFWZK78mkZuEO2Z_3VgvFjnk4FNy15uiT7UfCUNJ7uNDBKxFDasdJl4LNYCPgIls29jeJ-nxS8dSdf2CsLAFZ3Aog" alt="Keripik Singkong Renyah Bu Wagiyem" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">Padukuhan Karangnongko</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Keripik Singkong Bu Wagiyem</h3>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 12.000 / kemasan</p>
+              </header>
+              <footer class="pt-gutter-xs">
+                <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20Keripik%20Singkong%20Bu%20Wagiyem" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md">Pesan via WhatsApp</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Potensi & Wisata Highlights -->
+      <section id="potensi-wisata" class="px-page-margin flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Potensi &amp; Wisata Desa</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Keindahan alam karst, tradisi budaya, dan hasil bumi unggulan.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMNoE_fBX5PY31MOJ4Ar95dcFnaWyCGRHJdyR7sY4XMwLAL2k3HQxmiNvO0U7OaEj99vvXk3Ws1Kl60H68qiOwz6xGUO_HdQGmttat7rQm9FwB3SSDDpOCCxjwhB7zmMaT4a6lhBK3HLRiwNRtUh9nTadW6AFhnBCTYJ0GVAHNgzEOkvzllTUclLAApshKfM7HKGqUtz-2WFruNCqCCLXJpT6m97xvGw6fso5nxV6TEGyN4P3wvg" alt="Gardu pandang bukit karst Giripanggung" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Wisata Alam Bukit Karst</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Panorama perbukitan kapur hijau dengan gardu pandang matahari terbit di Padukuhan Regedeg.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV7Ed4sJZ535Hd9IIBNYr16aLq1hoX_nBBwT8rhzVGkzu6ka7UcEG7-mQaF6jNZ2khLNhIxUNhXBdQA1C_4oxILebtcuOSdPO9UsSAXNhmIfAXmt7AOm0om5dO1YZhLkHPeGqyn8bH2w3b5ucFlYSjwirHKU8d1oSuVhTLSjzKW8HWAuP_qn8eoVN8_ryOXugfYiycL42vR6fPzF4dBzpnceH4xdgcND1DUQ2wYoyt6K6cizhkNBbPVg" alt="Kirab budaya Rasulan warga Giripanggung" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Tradisi Budaya Rasulan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Upacara bersih desa tahunan sebagai ungkapan syukur hasil panen disertai kirab gunungan.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1OUJ9mASI4h8fLbz4BCvoA01ZchG4XhTOGSv19VL2wAer2iKpgg4JjV_agYNG2bQuMRPQuqxolVVpC5QH20ab1doc560LDzlbbcextpFbAsLLzdo5DW3dWvqC7yjto6w7tfgLosWLRNlFawP7Ry875K_F7Eu2kyChWsCgfOaRCXGP7Unqa1-jTnrSBnw0sf6xp5BjYKvGpphnMklfwFKwcP2zIM9WfUuysXfZlRGiGFD1CN9Zyv0ljw2v6Q" alt="Petani mengelola lahan pertanian Giripanggung" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Pertanian &amp; Ketahanan Pangan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Sentra padi gogo, singkong, dan palawija yang dikelola kelompok tani di 14 padukuhan.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Supabase-backed digital map -->
+<section id="peta-digital" data-map-root class="max-w-[1280px] w-full mx-auto px-page-margin flex flex-col gap-gutter-md">
+  <div class="flex flex-col gap-gutter-xs">
+    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Peta Digital Kalurahan</h2>
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Lihat lokasi terverifikasi dan buka rute menuju tempat yang kamu cari.</p>
+  </div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant bg-primary-container shadow-sm">
+    <div data-village-map role="application" aria-label="Peta digital Kalurahan Giripanggung" class="h-[320px] w-full"></div>
+  </div>
+  <label class="flex flex-col gap-gutter-xs font-label text-label-md text-on-surface">
+    Cari tempat
+    <input data-place-search type="search" autocomplete="off" placeholder="Nama tempat, kategori, atau alamat" class="min-h-[44px] rounded-md border-outline-variant bg-surface-container-lowest px-gutter-md text-body-md focus:border-primary focus:ring-primary">
+  </label>
+  <p data-map-status role="status" aria-live="polite" class="text-body-sm text-on-surface-variant">Menyiapkan peta dan lokasi...</p>
+  <ul data-place-list class="flex flex-col gap-gutter-sm" aria-label="Daftar lokasi terverifikasi"></ul>
+</section>
+
+      <!-- Latest News -->
+      <section id="berita" class="px-page-margin flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Berita Terkini Desa</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Kabar pembangunan, kegiatan warga, dan informasi resmi pemerintah kalurahan.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <a href="#berita-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change ease-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDx2z_vhd1RAHvJy3oiscANhLiA5DZIUzL8hBueSoWPpJqHC29-XIosXxutIdl6SjmpFgYWtJyLNpns5RjeR7PHC3W9llWKGPWs6Jsi_HsraD0BvTivKzS0M4fWpZCjRnWJFWv1B4ztoE5zleUWFYCVL9pIcG-LMUnFdSPyQKsB9NLaURTFJobzt9yvLMYJp5JbbchtLBqFMjK6_ICNn3Zy7PFpafaVWPMui2g8oFBfILPd4DQGx1MKvw6K" alt="Musyawarah Perencanaan Pembangunan Kalurahan 2025" class="w-full aspect-video object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">12 Mei 2025</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Musyawarah Perencanaan Pembangunan Kalurahan Tahun 2025</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Perwakilan 14 padukuhan menyepakati perbaikan jalan usaha tani dan penguatan modal UMKM desa.</p>
+            </div>
+          </a>
+
+          <a href="#berita-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change ease-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2oXhHIgC4ZbyO5ZvH1JGpXO6lqh2LEbj0YVII9TtSkmci7fEoD8W_Dda66vphm8bwbVDeFFmtfVxrwsA80pfzxnBSfsLDzgbK7Xxz1rvrMWKfNspehRP1bGSZ2yQk4KEhZiSwYID0xTECyOC78BW4Ut4YW4OAAUJnuaINvq2UODr4sqQ6nrnZ0408PBiNdJUEX5xDeGv682X1cAcErvW7f85-DYGWSiG90ezTLbJCw90LjvAS9Q" alt="Panen Raya Padi Gogo di Padukuhan Bolang" class="w-full aspect-video object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">04 Mei 2025</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Panen Raya Padi Gogo di Padukuhan Bolang Capai Hasil Memuaskan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Kelompok Tani Ngudi Makmur mencatat peningkatan hasil panen berkat pengairan embung desa.</p>
+            </div>
+          </a>
+
+          <a href="#berita-3" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change ease-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAY1tmYXjt11o41aWd6uN6Ps3shN3VM1E0rKh3fqp07leopHy9Sek7t_77Qxwsdk3zY7yLgn-aO9shz1DaCEdZt1osRtzZseiQyVYq57jAVZmzOG56XUxhlfDQrII-Ii6ah4HNXPK3QpKEE8TEJFZU4HxpJr2ofHZAU32VH7daYKkdGi38hjsj5o0WmpOjjqgrDZKNr6zfN_89CfB4P48uKHduT2JLIUbUx_6DJ_mSrmx0qoe4" alt="Pelatihan Kemasan dan Pemasaran Digital UMKM" class="w-full aspect-video object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">27 April 2025</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Pelatihan Kemasan &amp; Pemasaran Digital bagi 40 Pelaku UMKM</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Pelaku usaha lokal dilatih memotret produk dan menerima pesanan langsung melalui WhatsApp.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- CTA Strip -->
+      <section class="px-page-margin">
+        <div class="bg-primary text-on-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-primary text-balance">Punya usaha di desa? Daftarkan UMKM Anda</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container text-pretty">Tampilkan produk Anda di situs resmi Kalurahan Giripanggung tanpa biaya.</p>
+          </div>
+          <a href="#daftar-umkm" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-md bg-surface-container-lowest text-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Daftarkan UMKM Sekarang</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant px-page-margin py-gutter-xl">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Pemerintah Kalurahan Giripanggung</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Jl. Raya Giripanggung KM 4, Kapanewon Tepus, Kabupaten Gunungkidul, DIY 55881
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Jam Pelayanan: Senin – Jumat, 08.00 – 15.00 WIB
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Telp/WA: 0812-3456-7890 • Email: pemkal@giripanggung.desa.id
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#instagram" aria-label="Instagram Kalurahan Giripanggung" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a href="#facebook" aria-label="Facebook Kalurahan Giripanggung" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+          <a href="#youtube" aria-label="YouTube Kalurahan Giripanggung" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"></polygon></svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="#profil-desa" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Profil Desa</a>
+          <a href="#peta-digital" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Peta Digital</a>
+          <a href="#produk-umkm" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Produk UMKM</a>
+          <a href="#potensi-wisata" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Potensi &amp; Wisata</a>
+          <a href="#berita" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Berita Desa</a>
+          <a href="#kontak" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Kontak</a>
+        </div>
+
+        <div class="rounded-md overflow-hidden border border-outline-variant bg-primary-container h-28 flex items-center justify-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+            Balai Kalurahan Giripanggung, Tepus
+          </span>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant border-t border-outline-variant pt-gutter-md">
+          © 2025 Pemerintah Kalurahan Giripanggung. Seluruh hak cipta dilindungi.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281234567890" aria-label="Hubungi Kalurahan Giripanggung via WhatsApp" class="fixed bottom-4 right-4 z-50 inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary shadow-lg hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md">WhatsApp Desa</span>
+    </a>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      var icon = document.getElementById('mobile-menu-icon');
+      if (toggle && drawer && icon) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', String(isHidden));
+          icon.textContent = isHidden ? 'close' : 'menu';
+        });
+      }
+    })();
+  </script>
+  </div>
+  <div class="hidden lg:block">
+<div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Header (Desktop 1440px) -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl py-gutter-sm flex items-center justify-between gap-gutter-lg">
+        <a href="#beranda" class="flex items-center gap-gutter-sm min-h-[44px] shrink-0">
+          <div class="w-11 h-11 rounded-md bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L4 8V13C4 17.5 7.4 21.5 12 22.5C16.6 21.5 20 17.5 20 13V8L12 3Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M8 15C9.5 12.5 11.5 11.5 12 8C12.5 11.5 14.5 12.5 16 15" stroke="#FFDBCC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M7 17.5H17" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface leading-tight">Kalurahan Giripanggung</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kapanewon Tepus, Gunungkidul</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xs">
+          <a href="#beranda" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-md bg-primary-container text-on-primary-container font-label text-label-md">Beranda</a>
+          <a href="#profil-desa" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">Profil Desa</a>
+          <a href="#peta-digital" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">Peta Digital</a>
+          <a href="#produk-umkm" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">Produk UMKM</a>
+          <a href="#potensi-wisata" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">Potensi &amp; Wisata</a>
+          <a href="#berita" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">Berita</a>
+          <a href="#kontak" class="inline-flex items-center min-h-[44px] px-gutter-md rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change ease-state-change">Kontak</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="beranda" class="flex-1 flex flex-col gap-section pb-section">
+
+      <!-- Hero Section -->
+      <section class="relative w-full min-h-[540px] flex items-center overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVIU_5Yf7NtsUu8DNEYVzl9OsDkKQ2sTHlxw7lmzzpRu3n_dIg1IojF0n9KQtz17jZ79kiI3etoA65qL5w8xmyjJUg7y-aE-lyQXjc1K3qyP1nLjO_hawnr5EVvIbVeNi5pocSZPA_fXfIW1fYeaqadtKK8e-tTuRL5M_LHh3jnJ9rBhLGFM7oM5iemninESiwHDyJrwo-mGrDVNcwmffUAoKaWBFNo6ihAB52uv8XoLYjbtECvdvYWOTDmA" alt="Pemandangan sawah hijau dan perbukitan karst Kalurahan Giripanggung pada pagi hari" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-on-surface/90 via-on-surface/65 to-on-surface/25" aria-hidden="true"></div>
+        <div class="relative z-10 w-full max-w-[1280px] mx-auto px-gutter-xl py-section flex flex-col gap-gutter-lg">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary text-balance">Selamat Datang di Kalurahan Giripanggung</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-surface text-pretty">
+              Desa agraris yang asri di Kapanewon Tepus, Gunungkidul. Akses layanan warga, jelajahi peta digital 14 padukuhan, dan dukung produk UMKM lokal.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="#peta-preview" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">map</span>
+                <span data-design-text-token="label-lg">Jelajahi Peta Desa</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#umkm-unggulan" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-md bg-surface-container-lowest text-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+                <span data-design-text-token="label-lg">Lihat Produk UMKM</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Stats Bar -->
+      <section aria-label="Statistik singkat Kalurahan Giripanggung" class="max-w-[1280px] w-full mx-auto px-gutter-xl">
+        <div class="grid grid-cols-4 gap-gutter-lg">
+          <div class="bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">6.482</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Jumlah Penduduk</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">14</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Jumlah Padukuhan</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">18,45 km²</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Luas Wilayah</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">128</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">UMKM Terdaftar</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Village Announcement Banner -->
+      <section aria-label="Pengumuman desa" class="max-w-[1280px] w-full mx-auto px-gutter-xl">
+        <div class="bg-secondary-container text-on-secondary-container rounded-lg p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[28px] shrink-0 text-secondary-dark" aria-hidden="true">campaign</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-secondary-container">Pengumuman Kalurahan: Pelayanan Administrasi &amp; Pupuk Subsidi Tahap II</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary-container">
+                Dilaksanakan pada Minggu, 18 Mei 2025 pukul 08.00–13.00 WIB di Pendopo Balai Kalurahan Giripanggung.
+              </p>
+            </div>
+          </div>
+          <a href="#berita" class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-md bg-secondary-dark text-on-secondary-dark font-label text-label-md hover:bg-on-secondary-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Lihat Jadwal</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Tentang Desa -->
+      <section class="max-w-[1280px] w-full mx-auto px-gutter-xl">
+        <div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden grid grid-cols-12 items-center">
+          <div class="col-span-5 h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIQFOuhaUFgh_QKCwbdSFRqNIBu3TPGKoIQLx_V9LE_yPxaAaXZlk_3G5ZU_qofkComQAFrfvWvyA78HY-lXcKZqa71Z6e5RrHSuyRr7Ik7zm694oNTTho08-f8NuM6yonaFoxK9QCPIoFrI5QrJ_GncOLKzrM_oENG9Za4jOsPUmD7jNNW0i9Xwljoa851eoUVKHqiSuwcqEcfN5dTAYu8w8bjtHYMdw2o8oRE-Td5OicFr5sqQ" alt="Pendopo Balai Kalurahan Giripanggung dan kegiatan warga" class="w-full h-full min-h-[320px] object-cover">
+          </div>
+          <div class="col-span-7 p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Tentang Kalurahan Giripanggung</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              Berada di kawasan perbukitan karst Kapanewon Tepus, Kalurahan Giripanggung menaungi 14 padukuhan yang rukun dan gotong royong. Selain bertani padi gogo dan palawija, warga aktif mengembangkan olahan pangan tradisional serta kerajinan bambu.
+            </p>
+            <div class="pt-gutter-xs">
+              <a href="#profil-desa" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Selengkapnya</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured UMKM Products -->
+      <section id="umkm-unggulan" class="max-w-[1280px] w-full mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Produk UMKM Unggulan</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Olahan pangan tradisional dan kerajinan tangan langsung dari warga Giripanggung.</p>
+          </div>
+          <a href="#produk-umkm" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-on-primary-container shrink-0">
+            <span data-design-text-token="label-lg">Semua Produk</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Product 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyoRcAv_U3pL9Eu4BRFLo6CmfhKr_g2P5ZT4d9sIYBXn-ovUaU2KaPC3BavdyL2t58LYu_TFPY0AwAWcKxgXc5CFyvr80Fsfl-kWCUEjHD6kiTVmtccgZ2x1y5xNQ3KCUYSwpYyOfR7XtnGdNO2J964I630t37vthX667BNn32wXsWCX1i8TBH8rp0rZuGe7KLovXejGWI2QGI9eBpHIiTiTEG0Ryk3beJZ2DmLb7jDVjxLDw" alt="Tiwul Ayu Mbok Sari" class="w-full aspect-[4/3] object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">Padukuhan Klepu</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Tiwul Ayu Mbok Sari</h3>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 15.000 / besek</p>
+              </div>
+            </div>
+            <footer class="p-gutter-md pt-0">
+              <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20Tiwul%20Ayu%20Mbok%20Sari" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Pesan via WhatsApp</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Product 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFzaDYJ__iHyu1XSXeYT9jTrhGBN25BbIrC-PBffxKwvdrtAXXis5njpzIXbyQ8m1_KicZAn2btGP0np5TzztkJebjWoOhsD_Yuq8k4oGSLfxph2w7SyMESacm_ekzlPhhNfHKbbKi-Lpg-mQO2wGGr4LHjS3FJ9Qg52_HF1295Q14ttGcNdYDfcGEPHkZa2twSvIICEf0Z6VOP5U1tYQVwB_6q-fhbAceFlkscp06oQK6nBS1RQ" alt="Anyaman Bambu Pak Darmo" class="w-full aspect-[4/3] object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">Padukuhan Regedeg</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Anyaman Bambu Pak Darmo</h3>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 45.000 / buah</p>
+              </div>
+            </div>
+            <footer class="p-gutter-md pt-0">
+              <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20Anyaman%20Bambu%20Pak%20Darmo" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Pesan via WhatsApp</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Product 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa-JqNUB11dS8ThUtx_iRtvmsHdLtceqhOoC_pZLD3b4ZMeAasIbAYp1Cgl9lxLJVBgr1BgeLsOgnvcTXr3PCAidduKJiO5UvPfk9_bKH9dDxxGEVzWnS3yn6UOFBxxKW5KblXQNL2WX6ard0aUG_T-Cni-oglgLP8KgLNV_xixYKlP1NjcQQK4FNswK1fh6tLbklIhlpIdvhJVJJzIT3etiQQysaRePBIp8x8njW_v3JxmA" alt="Madu Hutan Gunungkidul" class="w-full aspect-[4/3] object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">Padukuhan Bolang</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Madu Hutan Gunungkidul</h3>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 85.000 / 350 ml</p>
+              </div>
+            </div>
+            <footer class="p-gutter-md pt-0">
+              <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20Madu%20Hutan%20Gunungkidul" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Pesan via WhatsApp</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Product 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI421yOx3Utf6QQYHzDk0xoYTz5ArjqR8bAjs9T1cqOsl-ZQMnItBmhTp7MqzPpMaLQuYjx3IduOq1c8XZUtlZAoh8o1CBUF6-UscycESjzndYZatv66lxp_EHBf5I9Xazjbc6SfvSwsoOIayhclf_tR5d6PFWZK78mkZuEO2Z_3VgvFjnk4FNy15uiT7UfCUNJ7uNDBKxFDasdJl4LNYCPgIls29jeJ-nxS8dSdf2CsLAFZ3Aog" alt="Keripik Singkong Bu Wagiyem" class="w-full aspect-[4/3] object-cover">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">Padukuhan Karangnongko</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Keripik Singkong Bu Wagiyem</h3>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 12.000 / kemasan</p>
+              </div>
+            </div>
+            <footer class="p-gutter-md pt-0">
+              <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20Keripik%20Singkong%20Bu%20Wagiyem" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">Pesan via WhatsApp</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Potensi & Wisata Highlights -->
+      <section id="potensi-wisata" class="max-w-[1280px] w-full mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Potensi &amp; Wisata Desa</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Keindahan alam karst, tradisi budaya, dan hasil bumi unggulan Kalurahan Giripanggung.</p>
+          </div>
+          <a href="#potensi-wisata" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-on-primary-container shrink-0">
+            <span data-design-text-token="label-lg">Jelajahi Potensi</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMNoE_fBX5PY31MOJ4Ar95dcFnaWyCGRHJdyR7sY4XMwLAL2k3HQxmiNvO0U7OaEj99vvXk3Ws1Kl60H68qiOwz6xGUO_HdQGmttat7rQm9FwB3SSDDpOCCxjwhB7zmMaT4a6lhBK3HLRiwNRtUh9nTadW6AFhnBCTYJ0GVAHNgzEOkvzllTUclLAApshKfM7HKGqUtz-2WFruNCqCCLXJpT6m97xvGw6fso5nxV6TEGyN4P3wvg" alt="Gardu pandang bukit karst Giripanggung" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Wisata Alam Bukit Karst</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Panorama perbukitan kapur hijau dengan gardu pandang matahari terbit di Padukuhan Regedeg.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV7Ed4sJZ535Hd9IIBNYr16aLq1hoX_nBBwT8rhzVGkzu6ka7UcEG7-mQaF6jNZ2khLNhIxUNhXBdQA1C_4oxILebtcuOSdPO9UsSAXNhmIfAXmt7AOm0om5dO1YZhLkHPeGqyn8bH2w3b5ucFlYSjwirHKU8d1oSuVhTLSjzKW8HWAuP_qn8eoVN8_ryOXugfYiycL42vR6fPzF4dBzpnceH4xdgcND1DUQ2wYoyt6K6cizhkNBbPVg" alt="Kirab budaya Rasulan warga Giripanggung" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Tradisi Budaya Rasulan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Upacara bersih desa tahunan sebagai ungkapan syukur hasil panen disertai kirab gunungan.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1OUJ9mASI4h8fLbz4BCvoA01ZchG4XhTOGSv19VL2wAer2iKpgg4JjV_agYNG2bQuMRPQuqxolVVpC5QH20ab1doc560LDzlbbcextpFbAsLLzdo5DW3dWvqC7yjto6w7tfgLosWLRNlFawP7Ry875K_F7Eu2kyChWsCgfOaRCXGP7Unqa1-jTnrSBnw0sf6xp5BjYKvGpphnMklfwFKwcP2zIM9WfUuysXfZlRGiGFD1CN9Zyv0ljw2v6Q" alt="Petani mengelola lahan pertanian Giripanggung" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Pertanian &amp; Ketahanan Pangan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Sentra padi gogo, singkong, dan palawija yang dikelola kelompok tani di 14 padukuhan.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Supabase-backed digital map -->
+<section id="peta-digital" data-map-root class="max-w-[1280px] w-full mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+  <div class="flex flex-col gap-gutter-xs">
+    <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Peta Digital Kalurahan</h2>
+    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Lokasi yang tampil sudah diverifikasi. Pilih tempat untuk melihat penanda dan membuka rutenya.</p>
+  </div>
+  <div class="grid grid-cols-12 gap-gutter-lg items-start">
+    <div class="col-span-8 overflow-hidden rounded-lg border border-outline-variant bg-primary-container shadow-sm">
+      <div data-village-map role="application" aria-label="Peta digital Kalurahan Giripanggung" class="h-[480px] w-full"></div>
+    </div>
+    <aside class="col-span-4 flex flex-col gap-gutter-sm">
+      <label class="flex flex-col gap-gutter-xs font-label text-label-md text-on-surface">
+        Cari tempat
+        <input data-place-search type="search" autocomplete="off" placeholder="Nama, kategori, atau alamat" class="min-h-[44px] rounded-md border-outline-variant bg-surface-container-lowest px-gutter-md text-body-md focus:border-primary focus:ring-primary">
+      </label>
+      <p data-map-status role="status" aria-live="polite" class="text-body-sm text-on-surface-variant">Menyiapkan peta dan lokasi...</p>
+      <ul data-place-list class="flex max-h-[420px] flex-col gap-gutter-sm overflow-y-auto pr-1" aria-label="Daftar lokasi terverifikasi"></ul>
+    </aside>
+  </div>
+</section>
+
+      <!-- Latest News -->
+      <section id="berita" class="max-w-[1280px] w-full mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Berita Terkini Desa</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Kabar pembangunan, kegiatan warga, dan informasi resmi pemerintah kalurahan.</p>
+          </div>
+          <a href="#berita" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:text-on-primary-container shrink-0">
+            <span data-design-text-token="label-lg">Semua Berita</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <a href="#berita-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change ease-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDx2z_vhd1RAHvJy3oiscANhLiA5DZIUzL8hBueSoWPpJqHC29-XIosXxutIdl6SjmpFgYWtJyLNpns5RjeR7PHC3W9llWKGPWs6Jsi_HsraD0BvTivKzS0M4fWpZCjRnWJFWv1B4ztoE5zleUWFYCVL9pIcG-LMUnFdSPyQKsB9NLaURTFJobzt9yvLMYJp5JbbchtLBqFMjK6_ICNn3Zy7PFpafaVWPMui2g8oFBfILPd4DQGx1MKvw6K" alt="Musyawarah Perencanaan Pembangunan Kalurahan 2025" class="w-full aspect-video object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">12 Mei 2025</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Musyawarah Perencanaan Pembangunan Kalurahan Tahun 2025</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Perwakilan 14 padukuhan menyepakati perbaikan jalan usaha tani dan penguatan modal UMKM desa.</p>
+            </div>
+          </a>
+
+          <a href="#berita-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change ease-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2oXhHIgC4ZbyO5ZvH1JGpXO6lqh2LEbj0YVII9TtSkmci7fEoD8W_Dda66vphm8bwbVDeFFmtfVxrwsA80pfzxnBSfsLDzgbK7Xxz1rvrMWKfNspehRP1bGSZ2yQk4KEhZiSwYID0xTECyOC78BW4Ut4YW4OAAUJnuaINvq2UODr4sqQ6nrnZ0408PBiNdJUEX5xDeGv682X1cAcErvW7f85-DYGWSiG90ezTLbJCw90LjvAS9Q" alt="Panen Raya Padi Gogo di Padukuhan Bolang" class="w-full aspect-video object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">04 Mei 2025</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Panen Raya Padi Gogo di Padukuhan Bolang Capai Hasil Memuaskan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Kelompok Tani Ngudi Makmur mencatat peningkatan hasil panen berkat pengairan embung desa.</p>
+            </div>
+          </a>
+
+          <a href="#berita-3" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest rounded-lg shadow-sm border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors duration-state-change ease-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAY1tmYXjt11o41aWd6uN6Ps3shN3VM1E0rKh3fqp07leopHy9Sek7t_77Qxwsdk3zY7yLgn-aO9shz1DaCEdZt1osRtzZseiQyVYq57jAVZmzOG56XUxhlfDQrII-Ii6ah4HNXPK3QpKEE8TEJFZU4HxpJr2ofHZAU32VH7daYKkdGi38hjsj5o0WmpOjjqgrDZKNr6zfN_89CfB4P48uKHduT2JLIUbUx_6DJ_mSrmx0qoe4" alt="Pelatihan Kemasan dan Pemasaran Digital UMKM" class="w-full aspect-video object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-dark">27 April 2025</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Pelatihan Kemasan &amp; Pemasaran Digital bagi 40 Pelaku UMKM</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Pelaku usaha lokal dilatih memotret produk dan menerima pesanan langsung melalui WhatsApp.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- CTA Strip -->
+      <section class="max-w-[1280px] w-full mx-auto px-gutter-xl">
+        <div class="bg-primary text-on-primary rounded-lg p-gutter-xl flex items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Punya usaha di desa? Daftarkan UMKM Anda</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">Tampilkan produk unggulan Anda di katalog resmi Kalurahan Giripanggung tanpa biaya.</p>
+          </div>
+          <a href="#daftar-umkm" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-md bg-surface-container-lowest text-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Daftarkan UMKM Sekarang</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant py-section-sm">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-5 flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Pemerintah Kalurahan Giripanggung</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Jl. Raya Giripanggung KM 4, Kapanewon Tepus, Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta 55881
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Jam Pelayanan: Senin – Jumat, 08.00 – 15.00 WIB
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Telp/WA: 0812-3456-7890 • Email: pemkal@giripanggung.desa.id
+          </p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <a href="#instagram" aria-label="Instagram Kalurahan Giripanggung" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+            </a>
+            <a href="#facebook" aria-label="Facebook Kalurahan Giripanggung" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="#youtube" aria-label="YouTube Kalurahan Giripanggung" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"></polygon></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-span-4 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tautan Cepat</h3>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <a href="#profil-desa" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Profil Desa</a>
+            <a href="#peta-digital" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Peta Digital</a>
+            <a href="#produk-umkm" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Produk UMKM</a>
+            <a href="#potensi-wisata" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Potensi &amp; Wisata</a>
+            <a href="#berita" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Berita Desa</a>
+            <a href="#kontak" class="min-h-[44px] flex items-center font-body text-body-sm text-on-surface hover:text-primary">Kontak</a>
+          </div>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lokasi Kantor</h3>
+          <div class="rounded-md overflow-hidden border border-outline-variant bg-primary-container h-32 flex items-center justify-center p-gutter-sm text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container flex flex-col items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">location_on</span>
+              Balai Kalurahan Giripanggung, Tepus
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-[1280px] mx-auto px-gutter-xl pt-gutter-lg mt-gutter-lg border-t border-outline-variant">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          © 2025 Pemerintah Kalurahan Giripanggung, Kapanewon Tepus, Gunungkidul. Seluruh hak cipta dilindungi.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281234567890" aria-label="Hubungi Kalurahan Giripanggung via WhatsApp" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary shadow-lg hover:bg-on-primary-container transition-colors duration-state-change ease-state-change">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat</span>
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">Hubungi via WhatsApp</span>
+    </a>
+
+  </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
