@@ -181,6 +181,7 @@ function wireMobileMenus() {
   document.querySelectorAll('[id="mobile-menu-toggle"]').forEach((button) => {
     const drawerId = button.getAttribute('aria-controls');
     const drawer = drawerId && document.getElementById(drawerId);
+    const icon = document.getElementById('mobile-menu-icon');
     if (!drawer) return;
 
     button.addEventListener('click', () => {
@@ -188,7 +189,7 @@ function wireMobileMenus() {
       button.setAttribute('aria-expanded', String(!expanded));
       button.setAttribute('aria-label', expanded ? 'Buka menu navigasi' : 'Tutup menu navigasi');
       drawer.classList.toggle('hidden', expanded);
-      drawer.classList.toggle('block', !expanded);
+      if (icon) icon.textContent = expanded ? 'menu' : 'close';
     });
   });
 }
@@ -205,12 +206,62 @@ function wireInternalLinks() {
     if (!target) return;
 
     event.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const drawer = link.closest('#mobile-nav-drawer');
+    if (drawer) {
+      drawer.classList.add('hidden');
+      const toggle = document.querySelector(`[aria-controls="${drawer.id}"]`);
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.setAttribute('aria-label', 'Buka menu navigasi');
+      const icon = document.getElementById('mobile-menu-icon');
+      if (icon) icon.textContent = 'menu';
+    }
+    const stickyHeader = [...document.querySelectorAll('header')].find(isVisible);
+    const top = target.getBoundingClientRect().top + window.scrollY - (stickyHeader?.offsetHeight || 0) - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     history.replaceState(null, '', `#${targetId}`);
   });
 }
 
+function addPhotoAttributions() {
+  document.querySelectorAll('img[data-image-credit]').forEach((image) => {
+    const attribution = document.createElement('div');
+    const isOverlay = image.dataset.imagePosition === 'overlay';
+    attribution.className = isOverlay
+      ? 'absolute top-3 right-3 z-20 max-w-[85%] rounded bg-black/60 px-2 py-1 text-[10px] leading-4 text-white backdrop-blur'
+      : 'border-b border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs text-[10px] leading-4 text-on-surface-variant';
+
+    const note = document.createElement('span');
+    note.textContent = `${image.dataset.imageNote} · `;
+
+    const source = document.createElement('a');
+    source.href = image.dataset.imageSource;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.className = 'underline underline-offset-2';
+    source.textContent = image.dataset.imageCredit;
+
+    const separator = document.createElement('span');
+    separator.textContent = ' · ';
+
+    const license = document.createElement('a');
+    license.href = image.dataset.imageLicenseUrl;
+    license.target = '_blank';
+    license.rel = 'noopener noreferrer';
+    license.className = 'underline underline-offset-2';
+    license.textContent = image.dataset.imageLicense;
+
+    const cropNote = document.createElement('span');
+    cropNote.textContent = ' · ditampilkan dengan crop tata letak';
+
+    attribution.append(note, source, separator, license, cropNote);
+
+    if (isOverlay) image.parentElement?.append(attribution);
+    else image.insertAdjacentElement('afterend', attribution);
+  });
+}
+
 async function start() {
+  addPhotoAttributions();
   wireMobileMenus();
   wireInternalLinks();
 
