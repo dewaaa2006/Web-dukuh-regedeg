@@ -1,24 +1,28 @@
-# Kalurahan Giripanggung
+# Website Padukuhan Regedeg
 
-Responsive village homepage based on the supplied Stitch HTML. The digital map reads only verified, published place records from Supabase.
+Situs informasi statis multi-halaman untuk Padukuhan Regedeg, Kalurahan Giripanggung, Kapanewon Tepus, Gunungkidul.
 
-## Run locally
+## Menjalankan di komputer
 
-1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env.local`.
-3. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from the Supabase project.
-4. Run `npm run dev`.
+1. Pasang Node.js versi yang mendukung Vite 8.
+2. Jalankan `npm install`.
+3. Jalankan `npm run dev` dan buka alamat lokal yang ditampilkan Vite.
+4. Untuk membuat berkas siap hosting, jalankan `npm run build`. Hasilnya ada di `dist/`.
 
-The publishable key is intended for browser use. Do not put a Supabase `service_role` key in this app.
+## Halaman
 
-## Set up the location table
+- `index.html` — beranda
+- `profil.html` — profil, potensi, dan kegiatan rutin
+- `umkm.html` — katalog dan pemesanan UMKM
+- `peta.html` — peta Leaflet/OpenStreetMap
+- `kontak.html` — info pengurus dan layanan warga
 
-Run `supabase/schema.sql` in the Supabase SQL Editor. Public visitors can only read rows where `verification_status = 'verified'` and `is_published = true`. There are no public insert, update, or delete policies; maintain records through the Supabase Dashboard until an authenticated admin workflow is added.
+## Memperbarui data
 
-For each place, enter WGS84 latitude and longitude in decimal degrees, plus its category, address, verification source, and verification date. Check coordinates against a reliable government or village source and confirm the point on site before setting it to `verified` and publishing it. The site deliberately does not include guessed coordinates for padukuhan, UMKM, schools, or tourist sites.
+Konten berada di `src/data/padukuhan.js`, `src/data/umkm.js`, dan `src/data/places.js`. Isi informasi setelah dikonfirmasi warga/pengurus. Nomor telepon harus disetujui pemiliknya; koordinat harus diperiksa langsung; foto harus foto lokal Regedeg dengan izin. Jangan menerbitkan nomor, harga, statistik, jadwal, atau pin perkiraan.
 
-The initial map view uses the BIG gazetteer coordinate for Kantor Lurah Giripanggung as a regional starting point. Confirm that the office location is still current before treating it as a destination.
+Saat ini data yang belum dikonfirmasi sengaja tampil sebagai `[PLACEHOLDER]`. Slot gambar kini terisi foto referensi Gunungkidul yang disimpan secara lokal dan disertai kredit/lisensi; foto-foto tersebut bukan foto yang dipastikan berasal dari Regedeg. Ganti dengan foto dokumenter lokal Regedeg saat tersedia. Rincian sumber ada di `public/images/credits.md`.
 
-## Map tiles
+## Catatan peta
 
-The map uses Leaflet and OpenStreetMap's standard tile service with visible attribution. That public tile service is best-effort and has usage requirements; for a high-traffic production site, configure a tile provider with an appropriate service plan by changing `VITE_MAP_TILE_URL`.
+Peta mengambil ubin dari OpenStreetMap saat halaman dibuka. Daftar tempat berasal dari `src/data/places.js`; daftar tersebut masih kosong sampai koordinatnya diverifikasi. Area awal peta hanya konteks umum Giripanggung dan bukan penanda alamat tertentu. Tautan rute Google Maps dibuat hanya untuk tempat yang memiliki koordinat.
