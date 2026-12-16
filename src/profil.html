@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243D74">
+  <meta name="description" content="Profil wilayah, potensi alam, pertanian, budaya, dan jadwal kegiatan rutin Padukuhan Regedeg.">
+  <title>Profil &amp; Kegiatan · Padukuhan Regedeg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="profil">
+  <div data-site-header></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Tentang wilayah</p>
+        <h1>Profil &amp; kegiatan</h1>
+        <p>Mengenal lingkungan, potensi lokal, dan jadwal kegiatan rutin Padukuhan Regedeg.</p>
+      </div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="container profile-intro">
+        <div>
+          <p class="eyebrow">Gambaran umum</p>
+          <h2>Regedeg, bagian dari Giripanggung</h2>
+          <p data-profile-overview></p>
+          <p data-profile-livelihoods></p>
+          <p class="data-source" data-profile-source></p>
+
+          <div class="info-callout">
+            <strong>Sejarah singkat padukuhan</strong>
+            <p data-profile-history></p>
+          </div>
+          <div class="info-callout">
+            <strong>Batas wilayah</strong>
+            <p data-profile-boundaries></p>
+          </div>
+        </div>
+
+        <figure class="profile-figure">
+          <img
+            src="/images/gunungkidul-landscape.jpg"
+            alt="Pemandangan perbukitan di sebuah desa di Gunungkidul, bukan dokumentasi Regedeg"
+            loading="lazy"
+          >
+          <figcaption class="photo-credit">
+            Foto rujukan Gunungkidul, bukan lokasi Regedeg ·
+            <a href="https://commons.wikimedia.org/wiki/File:A_view_of_Gunungkidul_landscape_in_nearby_village.jpg" target="_blank" rel="noopener noreferrer">PaPa PaPaRoony · CC BY-SA 4.0</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="potensi" data-reveal>
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Yang tumbuh di sini</p>
+            <h2>Potensi wilayah</h2>
+          </div>
+        </div>
+        <div class="editorial-cards" data-profile-potentials></div>
+      </div>
+    </section>
+
+    <section class="section" id="kegiatan" data-reveal>
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Informasi sepanjang tahun</p>
+            <h2>Jadwal kegiatan rutin</h2>
+            <p>Daftar kegiatan tetap padukuhan. Informasi yang belum terkonfirmasi ditandai sebagai placeholder.</p>
+          </div>
+        </div>
+        <div class="routine-table" data-routines></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

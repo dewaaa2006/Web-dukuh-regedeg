@@ -1,16 +1,1107 @@
+import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import './styles/main.css';
-import { renderLayout } from './scripts/layout.js';
-import { renderHome } from './scripts/home.js';
-import { renderProfile } from './scripts/profil.js';
-import { renderUmkm } from './scripts/umkm.js';
-import { renderMap } from './scripts/map.js';
-import { renderContacts } from './scripts/kontak.js';
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+import './style.css';
+import {
+  padukuhan,
+  umkm,
+  umkmHighlights,
+  umkmCategories,
+  places,
+  placeCategories,
+  mapOverview,
+} from './data.js';
+
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: markerIcon2x,
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow,
+});
+
+// ============================================================================
+// STATE GLOBAL UNTUK PJAX & PETA
+// ============================================================================
+
+const pageCache = new Map();
+let activeLeafletMap = null;
+let revealObserver = null;
+let isNavigating = false;
+
+const escapeHtml = (value = '') =>
+  String(value).replace(/[&<>"']/g, (char) => (
+    {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[char]
+  ));
+
+const isMissing = (value) => value == null || value === '';
+
+const formatOrPlaceholder = (value, suffix = '') =>
+  isMissing(value) ? 'Belum diisi [PLACEHOLDER]' : `${value}${suffix}`;
+
+const whatsappUrl = (phone, text = '') => {
+  if (!phone) return null;
+  const digits = String(phone).replace(/\D/g, '').replace(/^0/, '62');
+  return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+};
+
+const mapsRoute = (lat, lng) => {
+  if (isMissing(lat) || isMissing(lng)) return null;
+  const latitude = Number(lat);
+  const longitude = Number(lng);
+  return Number.isFinite(latitude) &&
+    Number.isFinite(longitude) &&
+    Math.abs(latitude) <= 90 &&
+    Math.abs(longitude) <= 180
+    ? `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`
+    : null;
+};
+
+const setText = (selector, value) => {
+  const node = document.querySelector(selector);
+  if (node) node.textContent = value;
+};
+
+// ============================================================================
+// PREFETCH & NAVIGASI HALAMAN MULUS (TANPA RELOAD / KEDIP)
+// ============================================================================
+
+function prefetchPage(href) {
+  try {
+    const url = new URL(href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+    const key = url.pathname + url.search;
+    if (pageCache.has(key)) return;
+    const promise = fetch(url.href, { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.text() : null))
+      .catch(() => null);
+    pageCache.set(key, promise);
+  } catch {
+    // Abaikan URL tidak valid
+  }
+}
+
+async function fetchPageHtml(url) {
+  const key = url.pathname + url.search;
+  if (pageCache.has(key)) {
+    const cached = await pageCache.get(key);
+    if (cached) return cached;
+  }
+  const res = await fetch(url.href, { credentials: 'same-origin' });
+  if (!res.ok) throw new Error('Gagal memuat halaman');
+  const html = await res.text();
+  pageCache.set(key, Promise.resolve(html));
+  return html;
+}
+
+function updateActiveLinks(pageId) {
+  const pageMap = {
+    home: 'index.html',
+    profil: 'profil.html',
+    umkm: 'umkm.html',
+    peta: 'peta.html',
+    kontak: 'kontak.html',
+  };
+  const targetFile = pageMap[pageId] || 'index.html';
+
+  document.querySelectorAll('.site-nav .nav-link').forEach((link) => {
+    const isCurrent = link.getAttribute('href') === targetFile;
+    link.classList.toggle('is-active', isCurrent);
+    if (isCurrent) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+
+  document.querySelectorAll('.footer-links a').forEach((link) => {
+    link.classList.toggle('is-active', link.getAttribute('href') === targetFile);
+  });
+}
+
+function setupScrollReveal() {
+  revealObserver?.disconnect();
+  const targets = document.querySelectorAll('[data-reveal]');
+  if (!targets.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' },
+  );
+
+  targets.forEach((el) => revealObserver.observe(el));
+}
+
+async function swapToUrl(url, pushHistory = true) {
+  if (isNavigating) return;
+  isNavigating = true;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  try {
+    const htmlPromise = fetchPageHtml(url);
+    if (!reducedMotion) document.body.classList.add('page-swapping');
+
+    const [html] = await Promise.all([
+      htmlPromise,
+      reducedMotion ? Promise.resolve() : new Promise((r) => window.setTimeout(r, 140)),
+    ]);
+
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    const nextMain = parsed.querySelector('main');
+    const currentMain = document.querySelector('main');
+    if (!nextMain || !currentMain) {
+      window.location.href = url.href;
+      return;
+    }
+
+    if (activeLeafletMap) {
+      activeLeafletMap.remove();
+      activeLeafletMap = null;
+    }
+
+    document.title = parsed.title;
+    const nextPage = parsed.body.dataset.page || 'home';
+    document.body.dataset.page = nextPage;
+    currentMain.replaceWith(nextMain);
+
+    updateActiveLinks(nextPage);
+    if (pushHistory) history.pushState({ page: nextPage }, '', url.href);
+
+    renderCurrentPage(nextPage);
+    setupScrollReveal();
+
+    // Update status header overlay vs sticky setelah pindah halaman
+    window.dispatchEvent(new Event('scroll'));
+
+    if (url.hash) {
+      const targetEl = document.querySelector(url.hash);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    requestAnimationFrame(() => {
+      document.body.classList.remove('page-swapping');
+    });
+  } catch {
+    window.location.href = url.href;
+  } finally {
+    isNavigating = false;
+  }
+}
+
+function setupNavigationSystem() {
+  // Prefetch saat kursor menyentuh link agar klik terasa instan
+  document.addEventListener('pointerover', (event) => {
+    const link = event.target.closest('a[href]');
+    if (link && link.target !== '_blank') prefetchPage(link.href);
+  });
+
+  document.addEventListener('touchstart', (event) => {
+    const link = event.target.closest('a[href]');
+    if (link && link.target !== '_blank') prefetchPage(link.href);
+  }, { passive: true });
+
+  // Intersep klik link internal untuk transisi halus
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    if (link.target === '_blank' || link.hasAttribute('download')) return;
+
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+
+    // Anchor di halaman yang sama
+    if (url.pathname === window.location.pathname && url.hash) {
+      const target = document.querySelector(url.hash);
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', url.href);
+      }
+      return;
+    }
+
+    // Klik halaman yang sedang aktif tanpa hash
+    if (url.pathname === window.location.pathname && !url.hash) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    event.preventDefault();
+    swapToUrl(url, true);
+  });
+
+  // Dukungan tombol Back / Forward browser
+  window.addEventListener('popstate', () => {
+    swapToUrl(new URL(window.location.href), false);
+  });
+
+  // Resize peta aktif jika jendela berubah ukuran
+  window.addEventListener('resize', () => {
+    activeLeafletMap?.invalidateSize();
+  });
+
+  // Prefetch semua halaman lain saat browser senggang agar pindah halaman instan di HP & desktop
+  const warmup = () => {
+    pages.forEach(([href]) => prefetchPage(href));
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(warmup, { timeout: 1500 });
+  } else {
+    window.setTimeout(warmup, 500);
+  }
+}
+
+// ============================================================================
+// HEADER, NAVIGASI & FOOTER BERSAMA
+// ============================================================================
+
+const pages = [
+  ['index.html', 'Beranda', 'home'],
+  ['profil.html', 'Profil & Kegiatan', 'profil'],
+  ['umkm.html', 'UMKM Warga', 'umkm'],
+  ['peta.html', 'Peta Padukuhan', 'peta'],
+  ['kontak.html', 'Info Warga', 'kontak'],
+];
+
+const svgIcon = {
+  chat: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+  menu: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+  pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  phone: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  shop: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>',
+};
+
+function renderLayout() {
+  const current = document.body.dataset.page || 'home';
+  const navLinks = pages
+    .map(
+      ([href, label, id]) =>
+        `<a class="nav-link ${current === id ? 'is-active' : ''}" href="${href}" ${
+          current === id ? 'aria-current="page"' : ''
+        }>${label}</a>`,
+    )
+    .join('');
+
+  const headerContainer = document.querySelector('[data-site-header]');
+  if (headerContainer) {
+    headerContainer.innerHTML = `
+      <header class="site-header" data-header-bar>
+        <div class="container header-inner">
+          <a class="brand" href="index.html" aria-label="Padukuhan Regedeg, beranda">
+            <span class="brand-mark" aria-hidden="true">R</span>
+            <span>Padukuhan <strong>Regedeg</strong></span>
+          </a>
+
+          <div class="header-right">
+            <div class="header-tools">
+              <a class="header-pill-hint" href="peta.html">
+                <span>Cari fasilitas atau lokasi?</span>
+              </a>
+              <a class="icon-circle" href="peta.html" title="Peta Padukuhan" aria-label="Peta Padukuhan">${svgIcon.pin}</a>
+              <a class="icon-circle" href="umkm.html" title="UMKM Warga" aria-label="UMKM Warga">${svgIcon.shop}</a>
+              <a class="icon-circle" href="kontak.html" title="Kontak Warga" aria-label="Kontak Warga">${svgIcon.phone}</a>
+            </div>
+            <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">${navLinks}</nav>
+          </div>
+
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
+            ${svgIcon.menu}
+            <span data-menu-label>Menu</span>
+          </button>
+        </div>
+      </header>
+    `;
+  }
+
+  const footerContainer = document.querySelector('[data-site-footer]');
+  const helpUrl = whatsappUrl(
+    padukuhan.dukuh.phone,
+    'Halo, saya ingin bertanya mengenai Padukuhan Regedeg.',
+  );
+  const helpAttrs = helpUrl
+    ? `href="${helpUrl}" target="_blank" rel="noopener noreferrer"`
+    : 'href="kontak.html"';
+  const helpLabel = helpUrl ? 'WhatsApp Dukuh' : 'Kontak Warga';
+
+  if (footerContainer) {
+    footerContainer.innerHTML = `
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div>
+            <a class="brand footer-brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true">R</span>
+              <span>Padukuhan <strong>Regedeg</strong></span>
+            </a>
+            <p>Kalurahan Giripanggung, Kapanewon Tepus<br>Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta</p>
+          </div>
+
+          <div>
+            <p class="footer-col-title">Halaman cepat</p>
+            <nav class="footer-links" aria-label="Tautan halaman">
+              ${pages
+                .map(
+                  ([href, label, id]) =>
+                    `<a class="${current === id ? 'is-active' : ''}" href="${href}">${label}</a>`,
+                )
+                .join('')}
+            </nav>
+          </div>
+
+          <div class="footer-cta-box">
+            <p class="footer-col-title">Butuh informasi warga?</p>
+            <p>Lihat kontak Dukuh, Ketua RT, serta jadwal kegiatan rutin padukuhan.</p>
+            <a class="pill-btn" ${helpAttrs}>${helpLabel}</a>
+          </div>
+
+          <p class="copyright">© ${new Date().getFullYear()} Padukuhan Regedeg · Situs informasi statis warga</p>
+        </div>
+      </footer>
+      <a class="floating-help" ${helpAttrs} aria-label="${helpLabel}">
+        ${svgIcon.chat}
+        <span>${helpLabel}</span>
+      </a>
+    `;
+  }
+
+  const headerBar = document.querySelector('[data-header-bar]');
+  const updateHeaderOnScroll = () => {
+    headerBar?.classList.toggle('is-scrolled', window.scrollY > 36);
+  };
+  updateHeaderOnScroll();
+  window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#site-nav');
+
+  const closeMenu = () => {
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Buka menu');
+    nav?.classList.remove('is-open');
+    const label = toggle?.querySelector('[data-menu-label]');
+    if (label) label.textContent = 'Menu';
+  };
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? 'Buka menu' : 'Tutup menu');
+    const label = toggle.querySelector('[data-menu-label]');
+    if (label) label.textContent = open ? 'Menu' : 'Tutup';
+    nav?.classList.toggle('is-open', !open);
+  });
+
+  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav?.classList.contains('is-open')) {
+      closeMenu();
+      toggle?.focus();
+    }
+  });
+}
+
+// ============================================================================
+// KOMPONEN KARTU EDITORIAL
+// ============================================================================
+
+const amberCardHtml = ({ meta, title, description, image, alt, credit, source, infoSource, infoSourceLabel, extraHtml = '' }) => `
+  <article class="amber-card">
+    ${meta ? `<span class="amber-card-meta">${escapeHtml(meta)}</span>` : ''}
+    <h3>${escapeHtml(title)}</h3>
+    ${description ? `<p>${escapeHtml(description)}</p>` : ''}
+    ${extraHtml}
+    ${
+      image
+        ? `<figure>
+            <img src="${escapeHtml(image)}" alt="${escapeHtml(alt || title)}" loading="lazy">
+            ${
+              credit
+                ? `<figcaption class="photo-credit">
+                    Foto rujukan Gunungkidul · <a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(credit)}</a>
+                  </figcaption>`
+                : ''
+            }
+          </figure>`
+        : ''
+    }
+    ${
+      infoSource
+        ? `<a class="data-source" href="${escapeHtml(padukuhan.sources[infoSource] || infoSource)}" target="_blank" rel="noopener noreferrer">${escapeHtml(infoSourceLabel)}</a>`
+        : ''
+    }
+  </article>
+`;
+
+// ============================================================================
+// HALAMAN BERANDA
+// ============================================================================
+
+const quickIconItems = {
+  pengunjung: [
+    {
+      label: 'Profil Wilayah',
+      href: 'profil.html',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
+    },
+    {
+      label: 'Telaga & Wisata',
+      href: 'profil.html#potensi',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17c3-2 6 2 9 0s6 2 9 0"/><path d="M3 21c3-2 6 2 9 0s6 2 9 0"/><path d="M12 3l4 8H8l4-8z"/></svg>',
+    },
+    {
+      label: 'Tradisi Rasulan',
+      href: 'profil.html#kegiatan',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>',
+    },
+    {
+      label: 'UMKM Warga',
+      href: 'umkm.html',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l1-5h16l1 5"/><path d="M5 9v11h14V9"/><path d="M9 14h6"/></svg>',
+    },
+    {
+      label: 'Peta Lokasi',
+      href: 'peta.html',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+    },
+    {
+      label: 'Kontak Dukuh',
+      href: 'kontak.html',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L9.09 10.9a16 16 0 0 0 6 6l1.26-1.24a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    },
+  ],
+  warga: [
+    {
+      label: 'Kontak Dukuh',
+      href: 'kontak.html',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>',
+    },
+    {
+      label: 'Daftar Ketua RT',
+      href: 'kontak.html#daftar-rt',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    },
+    {
+      label: 'Jadwal Rutin',
+      href: 'profil.html#kegiatan',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    },
+    {
+      label: 'Nomor Layanan',
+      href: 'kontak.html#layanan',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    },
+    {
+      label: 'Lokasi Fasilitas',
+      href: 'peta.html',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    },
+    {
+      label: 'Daftar UMKM',
+      href: 'umkm.html#daftar-usaha',
+      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
+    },
+  ],
+};
+
+function renderHome() {
+  const tabsContainer = document.querySelector('[data-quick-tabs]');
+  const iconsContainer = document.querySelector('[data-quick-icons]');
+  let activeTab = 'pengunjung';
+
+  const drawQuickBar = () => {
+    if (tabsContainer) {
+      tabsContainer.innerHTML = `
+        <button type="button" class="quick-tab ${activeTab === 'pengunjung' ? 'is-active' : ''}" data-tab="pengunjung">Untuk Pengunjung</button>
+        <button type="button" class="quick-tab ${activeTab === 'warga' ? 'is-active' : ''}" data-tab="warga">Untuk Warga</button>
+      `;
+      tabsContainer.querySelectorAll('[data-tab]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          drawQuickBar();
+        }),
+      );
+    }
+
+    if (iconsContainer) {
+      iconsContainer.innerHTML = quickIconItems[activeTab]
+        .map(
+          (item) => `
+            <a class="quick-icon-item" href="${item.href}">
+              <div class="quick-icon-svg" aria-hidden="true">${item.icon}</div>
+              <span>${escapeHtml(item.label)}</span>
+            </a>
+          `,
+        )
+        .join('');
+    }
+  };
+  drawQuickBar();
+
+  const potentials = document.querySelector('[data-home-potentials]');
+  let offset = 0;
+  const drawPotentials = () => {
+    if (!potentials) return;
+    const total = padukuhan.potentials.length;
+    const items = [0, 1, 2].map((i) => padukuhan.potentials[(offset + i) % total]);
+    potentials.innerHTML = items
+      .map((item) =>
+        amberCardHtml({
+          meta: item.category,
+          title: item.title,
+          description: item.description,
+          image: item.image,
+          alt: `Foto rujukan ${item.category} di Gunungkidul, bukan dokumentasi Regedeg`,
+          credit: item.credit,
+          source: item.source,
+          infoSource: item.infoSource,
+          infoSourceLabel: item.infoSourceLabel,
+        }),
+      )
+      .join('');
+  };
+  drawPotentials();
+
+  document.querySelector('[data-prev-potentials]')?.addEventListener('click', () => {
+    offset = (offset - 1 + padukuhan.potentials.length) % padukuhan.potentials.length;
+    drawPotentials();
+  });
+  document.querySelector('[data-next-potentials]')?.addEventListener('click', () => {
+    offset = (offset + 1) % padukuhan.potentials.length;
+    drawPotentials();
+  });
+
+  const stats = document.querySelector('[data-home-stats]');
+  if (stats) {
+    stats.innerHTML = padukuhan.stats
+      .map((item) => {
+        const pending = isMissing(item.value);
+        return `
+          <div class="stat-item">
+            <span class="stat-label">${escapeHtml(item.label)}</span>
+            <strong class="stat-value ${pending ? 'is-pending' : ''}">
+              ${pending ? 'Belum terdata' : escapeHtml(item.value)}
+            </strong>
+            <span class="stat-unit">${pending ? '[PLACEHOLDER]' : escapeHtml(item.unit)}</span>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  const statsNote = document.querySelector('[data-stats-note]');
+  if (statsNote) {
+    statsNote.innerHTML = `Sumber data penduduk, KK, & RT: <a href="${padukuhan.sources.wilayah}" target="_blank" rel="noopener noreferrer">Kalurahan Giripanggung</a>. Ilustrasi wilayah bersifat simbolis, bukan batas ukur GPS.`;
+  }
+
+  const catalog = document.querySelector('[data-home-umkm]');
+  if (!catalog) return;
+
+  if (umkm.length) {
+    catalog.innerHTML = umkm
+      .slice(0, 2)
+      .map((item) => {
+        const wa = whatsappUrl(
+          item.phone,
+          `Halo, saya ingin memesan ${item.name} dari website Padukuhan Regedeg.`,
+        );
+        return amberCardHtml({
+          meta: item.categoryLabel || 'UMKM',
+          title: item.name,
+          description: item.description,
+          image: item.image || '/images/gunungkidul-tiwul.jpg',
+          extraHtml: wa
+            ? `<p><a class="pill-btn pill-btn-navy" href="${wa}" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a></p>`
+            : '<p><span class="status-badge">Kontak menyusul [PLACEHOLDER]</span></p>',
+        });
+      })
+      .join('');
+  } else {
+    const highlight = umkmHighlights[0];
+    catalog.innerHTML = `
+      ${
+        highlight
+          ? amberCardHtml({
+              meta: 'Kegiatan tercatat',
+              title: highlight.title,
+              description: highlight.description,
+              image: '/images/gunungkidul-fields.jpg',
+              alt: 'Foto rujukan lahan pertanian di Gunungkidul',
+              credit: 'Rovitavare · CC BY-SA 4.0',
+              source: 'https://commons.wikimedia.org/wiki/File:Corn_fields_in_a_rocky_valley.jpg',
+              infoSource: highlight.source,
+              infoSourceLabel: highlight.sourceLabel,
+            })
+          : ''
+      }
+      ${amberCardHtml({
+        meta: 'Status katalog',
+        title: 'Katalog UMKM Sedang Disiapkan',
+        description:
+          'Daftar produk, harga, foto asli, dan nomor WhatsApp penjual akan tampil setelah dikonfirmasi langsung dengan warga.',
+        image: '/images/gunungkidul-tiwul.jpg',
+        alt: 'Foto tiwul khas Gunungkidul sebagai referensi pangan daerah',
+        credit: 'PL09Puryono · CC BY-SA 3.0',
+        source: 'https://commons.wikimedia.org/wiki/File:Tiwul.JPG',
+        extraHtml: '<p><span class="status-badge">[PLACEHOLDER]</span></p>',
+      })}
+    `;
+  }
+}
+
+// ============================================================================
+// HALAMAN PROFIL & KEGIATAN
+// ============================================================================
+
+function renderProfile() {
+  const fallback = 'Belum diisi — menunggu konfirmasi pengurus [PLACEHOLDER]';
+  setText('[data-profile-overview]', padukuhan.profile.overview || fallback);
+  setText('[data-profile-history]', padukuhan.profile.history || fallback);
+  setText('[data-profile-boundaries]', padukuhan.profile.boundaries || fallback);
+  setText('[data-profile-livelihoods]', padukuhan.profile.livelihoods || fallback);
+
+  const overviewSource = document.querySelector('[data-profile-source]');
+  if (overviewSource) {
+    overviewSource.innerHTML = `Sumber resmi: <a href="${padukuhan.sources.wilayah}" target="_blank" rel="noopener noreferrer">Data wilayah Kalurahan Giripanggung</a>, <a href="${padukuhan.sources.kwt}" target="_blank" rel="noopener noreferrer">KWT Ngudi Rahayu</a>, dan <a href="${padukuhan.sources.agriculture}" target="_blank" rel="noopener noreferrer">catatan kelompok tani Regedeg (2026)</a>.`;
+  }
+
+  const potentials = document.querySelector('[data-profile-potentials]');
+  if (potentials) {
+    potentials.innerHTML = padukuhan.potentials
+      .map((item) =>
+        amberCardHtml({
+          meta: item.category,
+          title: item.title,
+          description: item.description,
+          image: item.image,
+          alt: `Foto rujukan ${item.category} di Gunungkidul, bukan foto Regedeg`,
+          credit: item.credit,
+          source: item.source,
+          infoSource: item.infoSource,
+          infoSourceLabel: item.infoSourceLabel,
+        }),
+      )
+      .join('');
+  }
+
+  const routines = document.querySelector('[data-routines]');
+  if (routines) {
+    routines.innerHTML = padukuhan.routines
+      .map(
+        (item) => `
+          <article class="routine-row">
+            <div>
+              <h3>${escapeHtml(item.title)}</h3>
+              ${
+                item.source
+                  ? `<a class="data-source" href="${padukuhan.sources[item.source]}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.sourceLabel)}</a>`
+                  : ''
+              }
+            </div>
+            <div>
+              <span class="routine-meta-label">Jadwal</span>
+              <p class="routine-meta-value">${escapeHtml(formatOrPlaceholder(item.schedule))}</p>
+            </div>
+            <div>
+              <span class="routine-meta-label">Lokasi</span>
+              <p class="routine-meta-value">${escapeHtml(formatOrPlaceholder(item.location))}</p>
+            </div>
+          </article>
+        `,
+      )
+      .join('');
+  }
+}
+
+// ============================================================================
+// HALAMAN UMKM WARGA
+// ============================================================================
+
+function renderUmkm() {
+  const highlights = document.querySelector('[data-umkm-highlight]');
+  if (highlights) {
+    highlights.innerHTML = umkmHighlights
+      .map(
+        (item) => `
+          <article class="data-highlight">
+            <div>
+              <p class="eyebrow">Kegiatan ekonomi tercatat</p>
+              <h2>${escapeHtml(item.title)}</h2>
+              <p>${escapeHtml(item.description)}</p>
+              <a class="data-source" href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.sourceLabel)}</a>
+            </div>
+            <figure>
+              <img src="/images/gunungkidul-fields.jpg" alt="Foto rujukan lahan pertanian di Gunungkidul, bukan lahan KWT Regedeg" loading="lazy">
+              <figcaption class="photo-credit">
+                Foto rujukan Gunungkidul · <a href="https://commons.wikimedia.org/wiki/File:Corn_fields_in_a_rocky_valley.jpg" target="_blank" rel="noopener noreferrer">Rovitavare · CC BY-SA 4.0</a>
+              </figcaption>
+            </figure>
+          </article>
+        `,
+      )
+      .join('');
+  }
+
+  const ctaButton = document.querySelector('[data-umkm-register-cta]');
+  if (ctaButton) {
+    const dukuhWa = whatsappUrl(
+      padukuhan.dukuh.phone,
+      'Halo, saya warga Padukuhan Regedeg ingin mendaftarkan usaha UMKM ke website padukuhan.',
+    );
+    if (dukuhWa) {
+      ctaButton.href = dukuhWa;
+      ctaButton.target = '_blank';
+      ctaButton.rel = 'noopener noreferrer';
+      ctaButton.textContent = 'Hubungi Dukuh via WhatsApp';
+    }
+  }
+
+  const filters = document.querySelector('[data-umkm-filters]');
+  const list = document.querySelector('[data-umkm-list]');
+  if (!filters || !list) return;
+
+  let selected = 'all';
+
+  const draw = () => {
+    filters.innerHTML = umkmCategories
+      .map(
+        (category) => `
+          <button
+            class="filter-chip ${selected === category.id ? 'is-selected' : ''}"
+            type="button"
+            data-category="${category.id}"
+            aria-pressed="${selected === category.id}"
+          >
+            ${escapeHtml(category.label)}
+          </button>
+        `,
+      )
+      .join('');
+
+    const entries = selected === 'all' ? umkm : umkm.filter((item) => item.category === selected);
+
+    list.innerHTML = entries.length
+      ? entries
+          .map((item) => {
+            const wa = whatsappUrl(
+              item.phone,
+              `Halo, saya ingin memesan ${item.name} dari website Padukuhan Regedeg.`,
+            );
+            return amberCardHtml({
+              meta: `${item.categoryLabel || 'UMKM'} · ${item.rt || '[PLACEHOLDER]'}`,
+              title: item.name,
+              description: `${item.description || '[PLACEHOLDER]'} — Pemilik: ${
+                item.owner || '[PLACEHOLDER]'
+              }. Harga: ${item.price || '[PLACEHOLDER]'} (${
+                item.availability || '[PLACEHOLDER]'
+              }).`,
+              image: item.image || '/images/gunungkidul-tiwul.jpg',
+              extraHtml: `<p>${
+                wa
+                  ? `<a class="pill-btn pill-btn-navy" href="${wa}" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>`
+                  : '<span class="pill-btn pill-btn-disabled" aria-disabled="true">Kontak menunggu konfirmasi</span>'
+              }</p>`,
+            });
+          })
+          .join('')
+      : `
+        <div class="empty-panel">
+          <figure>
+            <img src="/images/gunungkidul-tiwul.jpg" alt="Foto tiwul khas Gunungkidul sebagai referensi pangan daerah, bukan produk Regedeg" loading="lazy">
+            <figcaption class="photo-credit">
+              Foto rujukan pangan · <a href="https://commons.wikimedia.org/wiki/File:Tiwul.JPG" target="_blank" rel="noopener noreferrer">PL09Puryono · CC BY-SA 3.0</a>
+            </figcaption>
+          </figure>
+          <div>
+            <p class="eyebrow">Status Data</p>
+            <h2>${umkm.length ? 'Belum ada usaha di kategori ini' : 'Katalog UMKM sedang disiapkan'}</h2>
+            <p>Data produk, harga, foto asli, dan nomor WhatsApp pemilik usaha akan ditampilkan setelah dikonfirmasi langsung oleh pelaku usaha di Padukuhan Regedeg.</p>
+            <span class="status-badge">[PLACEHOLDER]</span>
+          </div>
+        </div>
+      `;
+
+    filters.querySelectorAll('button').forEach((button) =>
+      button.addEventListener('click', () => {
+        selected = button.dataset.category;
+        draw();
+      }),
+    );
+  };
+
+  draw();
+}
+
+// ============================================================================
+// HALAMAN PETA PADUKUHAN (LEAFLET STATIS)
+// ============================================================================
+
+function renderMap() {
+  const mapRoot = document.querySelector('[data-village-map]');
+  const list = document.querySelector('[data-place-list]');
+  const filters = document.querySelector('[data-place-filters]');
+  const search = document.querySelector('[data-place-search]');
+  const status = document.querySelector('[data-map-status]');
+  if (!mapRoot || !list || !filters) return;
+
+  if (activeLeafletMap) {
+    activeLeafletMap.remove();
+    activeLeafletMap = null;
+  }
+
+  let selected = 'all';
+  const map = L.map(mapRoot, { scrollWheelZoom: false }).setView(
+    mapOverview.center,
+    mapOverview.zoom,
+  );
+  activeLeafletMap = map;
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
+  }).addTo(map);
+
+  const markers = new Map();
+  const verifiedPlaces = places.filter(
+    (item) => Number.isFinite(item.latitude) && Number.isFinite(item.longitude),
+  );
+
+  verifiedPlaces.forEach((place) => {
+    const marker = L.marker([place.latitude, place.longitude]).addTo(map);
+    const route = mapsRoute(place.latitude, place.longitude);
+    marker.bindPopup(
+      `<strong>${escapeHtml(place.name)}</strong><p>${escapeHtml(place.address || '')}</p>${
+        route
+          ? `<a href="${route}" target="_blank" rel="noopener noreferrer">Buka rute di Google Maps</a>`
+          : ''
+      }`,
+    );
+    markers.set(place.id, marker);
+  });
+
+  const draw = () => {
+    filters.innerHTML =
+      `<button class="filter-chip ${selected === 'all' ? 'is-selected' : ''}" data-category="all" aria-pressed="${selected === 'all'}" type="button">Semua lokasi</button>` +
+      placeCategories
+        .map(
+          (cat) => `
+            <button
+              class="filter-chip ${selected === cat.id ? 'is-selected' : ''}"
+              data-category="${cat.id}"
+              aria-pressed="${selected === cat.id}"
+              type="button"
+            >
+              ${escapeHtml(cat.label)}
+            </button>
+          `,
+        )
+        .join('');
+
+    const q = (search?.value || '').trim().toLocaleLowerCase('id');
+    const visible = places.filter(
+      (item) =>
+        (selected === 'all' || item.category === selected) &&
+        `${item.name} ${item.address || ''} ${item.description || ''}`
+          .toLocaleLowerCase('id')
+          .includes(q),
+    );
+
+    list.innerHTML = visible.length
+      ? visible
+          .map((item) => {
+            const route = mapsRoute(item.latitude, item.longitude);
+            const hasMarker = markers.has(item.id);
+            const name = hasMarker
+              ? `<button type="button" class="place-name" data-place-id="${escapeHtml(item.id)}">${escapeHtml(item.name)}</button>`
+              : `<strong class="place-name-static">${escapeHtml(item.name)}</strong>`;
+
+            return `
+              <li class="place-item">
+                ${name}
+                <p>${escapeHtml(item.categoryLabel || '')}${item.address ? ` · ${escapeHtml(item.address)}` : ''}</p>
+                <p>${escapeHtml(item.description || '')}</p>
+                <div>
+                  ${
+                    route
+                      ? `<a href="${route}" target="_blank" rel="noopener noreferrer">Buka rute di Google Maps</a>`
+                      : '<span class="pin-status">Koordinat GPS belum tersedia [PLACEHOLDER]</span>'
+                  }
+                  ${
+                    item.source
+                      ? ` · <a href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer">Sumber</a>`
+                      : ''
+                  }
+                </div>
+              </li>
+            `;
+          })
+          .join('')
+      : `<li class="place-item"><strong>Lokasi tidak ditemukan</strong><p>Coba kata kunci atau kategori lain.</p></li>`;
+
+    markers.forEach((marker, id) => {
+      if (visible.some((item) => item.id === id)) marker.addTo(map);
+      else marker.remove();
+    });
+
+    if (status) {
+      status.textContent = `${verifiedPlaces.length} lokasi berkoordinat terverifikasi · ${
+        places.length - verifiedPlaces.length
+      } lokasi tercatat menunggu koordinat GPS.`;
+    }
+
+    filters.querySelectorAll('button').forEach((button) =>
+      button.addEventListener('click', () => {
+        selected = button.dataset.category;
+        draw();
+      }),
+    );
+
+    list.querySelectorAll('[data-place-id]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const place = visible.find((item) => item.id === button.dataset.placeId);
+        const marker = place && markers.get(place.id);
+        if (place && marker) {
+          map.setView([place.latitude, place.longitude], 17);
+          marker.openPopup();
+        }
+      }),
+    );
+  };
+
+  search?.addEventListener('input', draw);
+  draw();
+  window.setTimeout(() => map.invalidateSize(), 120);
+}
+
+// ============================================================================
+// HALAMAN INFO WARGA & KONTAK
+// ============================================================================
+
+function renderContacts() {
+  const dukuh = padukuhan.dukuh;
+  setText('[data-dukuh-name]', dukuh.name ? `Dukuh ${dukuh.name}` : 'Dukuh Regedeg [PLACEHOLDER]');
+  setText('[data-dukuh-address]', formatOrPlaceholder(dukuh.address));
+  setText('[data-dukuh-hours]', formatOrPlaceholder(dukuh.serviceHours));
+  setText('[data-balai-address]', formatOrPlaceholder(dukuh.address));
+
+  const dukuhSource = document.querySelector('[data-dukuh-source]');
+  if (dukuhSource) {
+    dukuhSource.innerHTML = `Nama Dukuh mengacu pada <a href="${padukuhan.sources.dukuh}" target="_blank" rel="noopener noreferrer">daftar pamong Kalurahan Giripanggung</a>. Nomor WhatsApp dan jam layanan menunggu konfirmasi.`;
+  }
+
+  const actions = document.querySelector('[data-dukuh-actions]');
+  if (actions) {
+    const wa = whatsappUrl(
+      dukuh.phone,
+      'Halo, saya ingin bertanya mengenai Padukuhan Regedeg.',
+    );
+    actions.innerHTML = wa
+      ? `<a class="pill-btn pill-btn-navy" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp Dukuh</a>`
+      : '<span class="pill-btn pill-btn-disabled" aria-disabled="true">WhatsApp [PLACEHOLDER]</span>';
+    if (dukuh.phone) {
+      actions.insertAdjacentHTML(
+        'beforeend',
+        `<a class="pill-btn" href="tel:${escapeHtml(dukuh.phone)}">Telepon</a>`,
+      );
+    }
+  }
+
+  const rtList = document.querySelector('[data-rt-list]');
+  if (rtList) {
+    rtList.innerHTML = padukuhan.rt.length
+      ? padukuhan.rt
+          .map(
+            (rt) => `
+              <article class="directory-item">
+                <div>
+                  <strong>${escapeHtml(rt.label)}</strong>
+                  <p>${escapeHtml(rt.name || 'Nama ketua belum diisi [PLACEHOLDER]')}${
+                    rt.area ? ` · ${escapeHtml(rt.area)}` : ''
+                  }</p>
+                </div>
+                ${
+                  rt.phone
+                    ? `<a class="small-link" href="${whatsappUrl(rt.phone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`
+                    : '<span class="small-link muted">Kontak [PLACEHOLDER]</span>'
+                }
+              </article>
+            `,
+          )
+          .join('')
+      : '<p class="muted">Daftar RT menunggu konfirmasi pengurus. [PLACEHOLDER]</p>';
+  }
+
+  const services = document.querySelector('[data-services]');
+  if (services) {
+    services.innerHTML = padukuhan.services
+      .map(
+        (service) => `
+          <article class="service-card">
+            <h3>${escapeHtml(service.name)}</h3>
+            <p>${service.phone ? escapeHtml(service.phone) : 'Telepon: Belum diisi [PLACEHOLDER]'}</p>
+            ${service.phone ? `<p><a href="tel:${escapeHtml(service.phone)}">Telepon layanan</a></p>` : ''}
+            ${service.email ? `<p><a href="mailto:${escapeHtml(service.email)}">${escapeHtml(service.email)}</a></p>` : ''}
+            ${
+              service.source
+                ? `<a class="data-source" href="${escapeHtml(service.source)}" target="_blank" rel="noopener noreferrer">Sumber data</a>`
+                : ''
+            }
+          </article>
+        `,
+      )
+      .join('');
+  }
+
+  const map = document.querySelector('[data-balai-map]');
+  const route = mapsRoute(dukuh.latitude, dukuh.longitude);
+  if (map && route) {
+    map.href = route;
+    map.hidden = false;
+  }
+}
+
+// ============================================================================
+// INISIALISASI
+// ============================================================================
+
+const pageRenderers = {
+  home: renderHome,
+  profil: renderProfile,
+  umkm: renderUmkm,
+  peta: renderMap,
+  kontak: renderContacts,
+};
+
+function renderCurrentPage(pageId) {
+  pageRenderers[pageId]?.();
+}
 
 renderLayout();
-const page = document.body.dataset.page;
-if (page === 'home') renderHome();
-if (page === 'profil') renderProfile();
-if (page === 'umkm') renderUmkm();
-if (page === 'peta') renderMap();
-if (page === 'kontak') renderContacts();
+renderCurrentPage(document.body.dataset.page || 'home');
+setupNavigationSystem();
+setupScrollReveal();

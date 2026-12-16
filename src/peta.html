@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243D74">
+  <meta name="description" content="Peta fasilitas umum, pemerintahan, usaha warga, dan lokasi wisata di Padukuhan Regedeg.">
+  <title>Peta Padukuhan · Padukuhan Regedeg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="peta">
+  <div data-site-header></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Temukan lokasi</p>
+        <h1>Peta padukuhan</h1>
+        <p>Menampilkan titik lokasi di Padukuhan Regedeg beserta rute menuju Google Maps setelah koordinat diverifikasi.</p>
+      </div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="container">
+        <div>
+          <label class="search-label" for="place-search">Cari nama lokasi atau alamat</label>
+          <input
+            class="search-input"
+            type="search"
+            id="place-search"
+            data-place-search
+            placeholder="Contoh: balai padukuhan, telaga, masjid"
+          >
+        </div>
+
+        <div class="filter-row" data-place-filters aria-label="Filter kategori lokasi"></div>
+        <p class="note" data-map-status role="status" aria-live="polite"></p>
+
+        <div class="map-layout">
+          <div class="map-canvas" data-village-map role="application" aria-label="Peta OpenStreetMap Padukuhan Regedeg"></div>
+          <div>
+            <h2 class="list-title">Daftar lokasi</h2>
+            <ul class="place-list" data-place-list></ul>
+          </div>
+        </div>
+
+        <p class="note">
+          Lokasi yang tercatat tanpa koordinat tetap ditampilkan di daftar. Pin peta dan tautan rute Google Maps hanya aktif setelah koordinat GPS diverifikasi langsung di lapangan.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243D74">
+  <meta name="description" content="Kontak Dukuh, Ketua RT, jam layanan, dan nomor penting untuk warga Padukuhan Regedeg.">
+  <title>Info Warga &amp; Kontak · Padukuhan Regedeg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="kontak">
+  <div data-site-header></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Rujukan untuk warga</p>
+        <h1>Info warga &amp; kontak</h1>
+        <p>Hubungi pengurus padukuhan, Ketua RT, atau temukan nomor layanan penting di sekitar Regedeg.</p>
+      </div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="container contact-grid">
+        <article class="contact-card">
+          <p class="eyebrow">Kontak utama padukuhan</p>
+          <h2 data-dukuh-name></h2>
+          <dl>
+            <div>
+              <dt>Alamat</dt>
+              <dd data-dukuh-address></dd>
+            </div>
+            <div>
+              <dt>Jam layanan</dt>
+              <dd data-dukuh-hours></dd>
+            </div>
+          </dl>
+          <p class="data-source" data-dukuh-source></p>
+          <div class="button-row" data-dukuh-actions></div>
+        </article>
+
+        <article class="contact-card" id="daftar-rt">
+          <p class="eyebrow">Wilayah RT</p>
+          <h2>Daftar Ketua RT</h2>
+          <div class="directory-list" data-rt-list></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="layanan" data-reveal>
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Bantuan &amp; administrasi</p>
+            <h2>Nomor layanan penting</h2>
+          </div>
+        </div>
+        <div class="service-grid" data-services></div>
+      </div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="container">
+        <div class="balai-card">
+          <div>
+            <p class="eyebrow">Lokasi pertemuan</p>
+            <h2>Balai Padukuhan Regedeg</h2>
+            <p data-balai-address></p>
+            <a class="pill-btn" data-balai-map hidden target="_blank" rel="noopener noreferrer">
+              Buka lokasi di Google Maps
+            </a>
+          </div>
+          <div class="balai-note">
+            <strong>Catatan untuk tamu &amp; kurir:</strong>
+            Tautan Google Maps akan muncul otomatis setelah koordinat GPS Balai Padukuhan Regedeg diverifikasi pada <code>src/data.js</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
