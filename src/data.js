@@ -177,9 +177,9 @@ export const places = [
     category: 'wisata',
     categoryLabel: 'Wisata & budaya',
     address: 'Padukuhan Regedeg, Giripanggung, Tepus, Gunungkidul',
-    description: 'Lokasi disebut dalam sumber Kalurahan. Pin GPS lapangan belum tersedia.',
-    latitude: null,
-    longitude: null,
+    description: 'Telaga di Padukuhan Regedeg yang tercatat dalam sumber Kalurahan sebagai potensi wisata dan budidaya ikan air tawar.',
+    latitude: -8.087471070174377,
+    longitude: 110.6791270982675,
     source: 'https://desagiripanggung.gunungkidulkab.go.id/first/artikel/2941',
   },
   {
