@@ -280,3 +280,4 @@ Karena data nyata Padukuhan Regedeg perlu dikonfirmasi dengan pengurus setempat,
 - [ ] Foto Balai Padukuhan / kegiatan warga asli (untuk Profil & Kontak).
 - [ ] Foto potensi wisata/alam/budaya asli di Regedeg.
 - [ ] Foto asli produk masing-masing UMKM _(menggantikan seluruh foto referensi Wikimedia Commons pada template awal)_.
+      hahahaha
