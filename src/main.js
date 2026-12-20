@@ -292,9 +292,6 @@ const pages = [
 const svgIcon = {
   chat: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
   menu: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
-  pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-  phone: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
-  shop: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>',
 };
 
 function renderLayout() {
@@ -318,17 +315,7 @@ function renderLayout() {
             <span>Padukuhan <strong>Regedeg</strong></span>
           </a>
 
-          <div class="header-right">
-            <div class="header-tools">
-              <a class="header-pill-hint" href="peta.html">
-                <span>Cari fasilitas atau lokasi?</span>
-              </a>
-              <a class="icon-circle" href="peta.html" title="Peta Padukuhan" aria-label="Peta Padukuhan">${svgIcon.pin}</a>
-              <a class="icon-circle" href="umkm.html" title="UMKM Warga" aria-label="UMKM Warga">${svgIcon.shop}</a>
-              <a class="icon-circle" href="kontak.html" title="Kontak Warga" aria-label="Kontak Warga">${svgIcon.phone}</a>
-            </div>
-            <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">${navLinks}</nav>
-          </div>
+          <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">${navLinks}</nav>
 
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
             ${svgIcon.menu}
@@ -382,10 +369,10 @@ function renderLayout() {
           <p class="copyright">© ${new Date().getFullYear()} Padukuhan Regedeg · Situs informasi statis warga</p>
         </div>
       </footer>
-      <a class="floating-help" ${helpAttrs} aria-label="${helpLabel}">
+      ${helpUrl ? `<a class="floating-help" ${helpAttrs} aria-label="${helpLabel}">
         ${svgIcon.chat}
         <span>${helpLabel}</span>
-      </a>
+      </a>` : ''}
     `;
   }
 
@@ -403,6 +390,7 @@ function renderLayout() {
     toggle?.setAttribute('aria-expanded', 'false');
     toggle?.setAttribute('aria-label', 'Buka menu');
     nav?.classList.remove('is-open');
+    headerBar?.classList.remove('is-menu-open');
     const label = toggle?.querySelector('[data-menu-label]');
     if (label) label.textContent = 'Menu';
   };
@@ -414,6 +402,7 @@ function renderLayout() {
     const label = toggle.querySelector('[data-menu-label]');
     if (label) label.textContent = open ? 'Menu' : 'Tutup';
     nav?.classList.toggle('is-open', !open);
+    headerBar?.classList.toggle('is-menu-open', !open);
   });
 
   nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
@@ -474,11 +463,6 @@ const quickIconItems = {
       icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17c3-2 6 2 9 0s6 2 9 0"/><path d="M3 21c3-2 6 2 9 0s6 2 9 0"/><path d="M12 3l4 8H8l4-8z"/></svg>',
     },
     {
-      label: 'Tradisi Rasulan',
-      href: 'profil.html#kegiatan',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>',
-    },
-    {
       label: 'UMKM Warga',
       href: 'umkm.html',
       icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l1-5h16l1 5"/><path d="M5 9v11h14V9"/><path d="M9 14h6"/></svg>',
@@ -487,11 +471,6 @@ const quickIconItems = {
       label: 'Peta Lokasi',
       href: 'peta.html',
       icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
-    },
-    {
-      label: 'Kontak Dukuh',
-      href: 'kontak.html',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L9.09 10.9a16 16 0 0 0 6 6l1.26-1.24a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
     },
   ],
   warga: [
@@ -515,16 +494,6 @@ const quickIconItems = {
       href: 'kontak.html#layanan',
       icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
     },
-    {
-      label: 'Lokasi Fasilitas',
-      href: 'peta.html',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-    },
-    {
-      label: 'Daftar UMKM',
-      href: 'umkm.html#daftar-usaha',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
-    },
   ],
 };
 
@@ -535,16 +504,23 @@ function renderHome() {
 
   const drawQuickBar = () => {
     if (tabsContainer) {
-      tabsContainer.innerHTML = `
-        <button type="button" class="quick-tab ${activeTab === 'pengunjung' ? 'is-active' : ''}" data-tab="pengunjung">Untuk Pengunjung</button>
-        <button type="button" class="quick-tab ${activeTab === 'warga' ? 'is-active' : ''}" data-tab="warga">Untuk Warga</button>
-      `;
-      tabsContainer.querySelectorAll('[data-tab]').forEach((btn) =>
-        btn.addEventListener('click', () => {
-          activeTab = btn.dataset.tab;
-          drawQuickBar();
-        }),
-      );
+      if (!tabsContainer.querySelector('[data-tab]')) {
+        tabsContainer.innerHTML = `
+          <button type="button" class="quick-tab" data-tab="pengunjung">Untuk Pengunjung</button>
+          <button type="button" class="quick-tab" data-tab="warga">Untuk Warga</button>
+        `;
+        tabsContainer.querySelectorAll('[data-tab]').forEach((btn) =>
+          btn.addEventListener('click', () => {
+            activeTab = btn.dataset.tab;
+            drawQuickBar();
+          }),
+        );
+      }
+      tabsContainer.querySelectorAll('[data-tab]').forEach((btn) => {
+        const selected = btn.dataset.tab === activeTab;
+        btn.classList.toggle('is-active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
     }
 
     if (iconsContainer) {
