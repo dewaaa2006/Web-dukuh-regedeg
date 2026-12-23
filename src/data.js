@@ -122,6 +122,12 @@ export const padukuhan = {
   })),
   services: [
     {
+      name: 'Puspagada',
+      phone: '+62 859-4063-8952',
+      whatsapp: '+62 859-4063-8952',
+      note: 'Layanan pengaduan / informasi',
+    },
+    {
       name: 'Pemerintah Kalurahan Giripanggung',
       phone: null,
       email: 'giripanggungdesa@gmail.com',
@@ -129,7 +135,65 @@ export const padukuhan = {
     },
     { name: 'Puskesmas Tepus', phone: null },
     { name: 'Bidan desa', phone: null },
-    { name: 'Polsek setempat', phone: null },
+    {
+      name: 'Polsek Tepus (POLRI)',
+      phone: '110',
+      secondaryPhone: '0813-2704-6217',
+      note: 'Kapolsek Tepus: 0813-2704-6217',
+    },
+    {
+      name: 'Bhabinkamtibmas',
+      phone: '0821-3550-1683',
+      whatsapp: '0821-3550-1683',
+      note: 'Layanan Pengaduan Binmas',
+    },
+    {
+      name: 'Kapolsek (Pengaduan)',
+      phone: '0812-2786-6446',
+      whatsapp: '0812-2786-6446',
+      note: 'Layanan Pengaduan Binmas',
+    },
+    {
+      name: 'Kasatbinmas',
+      phone: '0822-4396-1899',
+      whatsapp: '0822-4396-1899',
+      note: 'Layanan Pengaduan Binmas',
+    },
+    {
+      name: 'BPBD Kab. Gunungkidul',
+      phone: '0274-394091',
+      secondaryPhone: '0851-7988-1580',
+      note: 'Pusdalops: 0274-394091 · TRC: 0851-7988-1580',
+    },
+    {
+      name: 'UPT. Pemadam Kebakaran',
+      phone: '0274-394113',
+      secondaryPhone: '0811-2657-113',
+      note: 'Darurat kebakaran Gunungkidul',
+    },
+    {
+      name: 'PSC 119 GES (Darurat Medis)',
+      phone: '0821-3713-7119',
+      whatsapp: '0821-3713-7119',
+      note: 'Khusus WhatsApp (WA Only)',
+    },
+    {
+      name: 'PMI Kab. Gunungkidul',
+      phone: '0274-394118',
+      secondaryPhone: '0811-2653-118',
+      note: 'Palang Merah Indonesia',
+    },
+    {
+      name: 'Pos Basarnas Gunungkidul',
+      phone: '0274-6498080',
+      secondaryPhone: '0821-2997-8883',
+      note: 'SAR & penyelamatan',
+    },
+    {
+      name: 'PLN (Gangguan Listrik)',
+      phone: '123',
+      note: 'Call Center PLN',
+    },
   ],
 };
 

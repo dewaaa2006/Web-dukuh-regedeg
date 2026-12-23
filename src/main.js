@@ -1177,12 +1177,24 @@ function renderContacts() {
   const services = document.querySelector('[data-services]');
   if (services) {
     services.innerHTML = padukuhan.services
-      .map(
-        (service) => `
+      .map((service) => {
+        const wa = whatsappUrl(service.whatsapp);
+        const telPrimary = service.phone ? service.phone.replace(/[^+\d]/g, '') : '';
+        const telSecondary = service.secondaryPhone
+          ? service.secondaryPhone.replace(/[^+\d]/g, '')
+          : '';
+        return `
           <article class="service-card">
             <h3>${escapeHtml(service.name)}</h3>
-            <p>${service.phone ? escapeHtml(service.phone) : 'Telepon: Belum diisi [PLACEHOLDER]'}</p>
-            ${service.phone ? `<p><a href="tel:${escapeHtml(service.phone)}">Telepon layanan</a></p>` : ''}
+            <p>${service.phone ? escapeHtml(service.phone) : 'Telepon: Belum diisi [PLACEHOLDER]'}${
+              service.secondaryPhone ? ` · ${escapeHtml(service.secondaryPhone)}` : ''
+            }</p>
+            ${service.note ? `<p class="note" style="margin-top:4px">${escapeHtml(service.note)}</p>` : ''}
+            <p class="button-row" style="margin-top:8px">
+              ${telPrimary ? `<a href="tel:${escapeHtml(telPrimary)}">Telepon</a>` : ''}
+              ${telSecondary ? `<a href="tel:${escapeHtml(telSecondary)}">Nomor 2</a>` : ''}
+              ${wa ? `<a href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}
+            </p>
             ${service.email ? `<p><a href="mailto:${escapeHtml(service.email)}">${escapeHtml(service.email)}</a></p>` : ''}
             ${
               service.source
@@ -1190,8 +1202,8 @@ function renderContacts() {
                 : ''
             }
           </article>
-        `,
-      )
+        `;
+      })
       .join('');
   }
 
