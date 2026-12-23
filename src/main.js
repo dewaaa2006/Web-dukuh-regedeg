@@ -14,6 +14,7 @@ import {
   mapOverview,
 } from './data.js';
 
+delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: markerIcon2x,
   iconUrl: markerIcon,
@@ -674,7 +675,7 @@ function renderProfile() {
           title: item.title,
           description: item.description,
           image: item.image,
-          alt: `Foto rujukan ${item.category} di Gunungkidul, bukan foto Regedeg`,
+          alt: item.alt || `Foto rujukan ${item.category} di Gunungkidul, bukan foto Regedeg`,
           credit: item.credit,
           source: item.source,
           infoSource: item.infoSource,
@@ -856,11 +857,146 @@ function renderMap() {
   );
   activeLeafletMap = map;
 
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
-  }).addTo(map);
+  const isDev = import.meta.env.DEV;
+  const osmLayer = L.tileLayer(
+    isDev ? '/_tiles/osm/{z}/{x}/{y}.png' : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
+    },
+  );
+
+  const cartoLayer = L.tileLayer(
+    isDev
+      ? '/_tiles/carto/rastertiles/voyager/{z}/{x}/{y}{r}.png'
+      : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+    {
+      maxZoom: 19,
+      subdomains: isDev ? [] : 'abcd',
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
+    },
+  );
+
+  const satelitLayer = L.tileLayer(
+    isDev
+      ? '/_tiles/satelit/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+      : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri',
+    },
+  );
+
+  let switchedToFallback = false;
+  osmLayer.on('tileerror', () => {
+    if (switchedToFallback || !map.hasLayer(osmLayer)) return;
+    switchedToFallback = true;
+    map.removeLayer(osmLayer);
+    cartoLayer.addTo(map);
+  });
+
+  osmLayer.addTo(map);
+  L.control
+    .layers(
+      {
+        'Peta Jalan': osmLayer,
+        'Peta Ringan': cartoLayer,
+        Satelit: satelitLayer,
+      },
+      null,
+      { position: 'topright' },
+    )
+    .addTo(map);
+
+  const locateBtn = document.querySelector('[data-locate-me]');
+  const locationStatus = document.querySelector('[data-location-status]');
+  let userLocationMarker = null;
+  let userAccuracyCircle = null;
+
+  locateBtn?.addEventListener('click', () => {
+    if (!('geolocation' in navigator)) {
+      if (locationStatus) {
+        locationStatus.textContent = 'Browser ini belum mendukung fitur lokasi GPS.';
+      }
+      return;
+    }
+
+    locateBtn.disabled = true;
+    locateBtn.textContent = 'Mencari posisi...';
+    if (locationStatus) locationStatus.textContent = 'Meminta izin lokasi perangkat...';
+
+    const onSuccess = (position) => {
+      const { latitude, longitude, accuracy } = position.coords;
+      const coords = [latitude, longitude];
+
+      userLocationMarker?.remove();
+      userAccuracyCircle?.remove();
+
+      userAccuracyCircle = L.circle(coords, {
+        radius: accuracy,
+        color: '#243D74',
+        fillColor: '#3B82F6',
+        fillOpacity: 0.14,
+        weight: 1,
+      }).addTo(map);
+
+      userLocationMarker = L.circleMarker(coords, {
+        radius: 8,
+        color: '#ffffff',
+        weight: 3,
+        fillColor: '#2563EB',
+        fillOpacity: 1,
+      })
+        .addTo(map)
+        .bindPopup(
+          `<strong>Posisi Anda sekarang</strong><p>Akurasi sekitar ${Math.round(accuracy)} meter</p>`,
+        )
+        .openPopup();
+
+      map.setView(coords, 17);
+      locateBtn.disabled = false;
+      locateBtn.textContent = 'Perbarui posisi saya';
+      if (locationStatus) {
+        locationStatus.textContent = `Posisi ditemukan (akurasi ~${Math.round(accuracy)} m).`;
+      }
+    };
+
+    const requestPosition = (highAccuracy) => {
+      navigator.geolocation.getCurrentPosition(
+        onSuccess,
+        (error) => {
+          if (highAccuracy && (error.code === 2 || error.code === 3)) {
+            if (locationStatus) {
+              locationStatus.textContent = 'Mencoba deteksi lokasi lewat jaringan...';
+            }
+            requestPosition(false);
+            return;
+          }
+
+          locateBtn.disabled = false;
+          locateBtn.textContent = 'Tampilkan posisi saya';
+          if (locationStatus) {
+            const messages = {
+              1: 'Izin lokasi ditolak. Aktifkan izin lokasi di browser untuk menampilkan posisi Anda.',
+              2: 'Lokasi tidak tersedia di lingkungan Preview ini. Akan aktif saat dibuka di browser HP (Chrome/Safari) setelah di-hosting.',
+              3: 'Waktu pencarian lokasi habis. Pastikan GPS/lokasi aktif atau buka lewat browser HP langsung.',
+            };
+            locationStatus.textContent =
+              messages[error.code] || 'Gagal mengambil lokasi Anda.';
+          }
+        },
+        {
+          enableHighAccuracy: highAccuracy,
+          timeout: highAccuracy ? 7000 : 10000,
+          maximumAge: 60000,
+        },
+      );
+    };
+
+    requestPosition(true);
+  });
 
   const markers = new Map();
   const verifiedPlaces = places.filter(
@@ -870,6 +1006,12 @@ function renderMap() {
   verifiedPlaces.forEach((place) => {
     const marker = L.marker([place.latitude, place.longitude]).addTo(map);
     const route = mapsRoute(place.latitude, place.longitude);
+    marker.bindTooltip(escapeHtml(place.name), {
+      permanent: true,
+      direction: 'top',
+      offset: [0, -34],
+      className: 'map-pin-label',
+    });
     marker.bindPopup(
       `<strong>${escapeHtml(place.name)}</strong><p>${escapeHtml(place.address || '')}</p>${
         route
