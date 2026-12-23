@@ -17,4 +17,26 @@ export default defineConfig({
       },
     },
   },
+  server: {
+    proxy: {
+      '/_tiles/osm': {
+        target: 'https://tile.openstreetmap.org',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/_tiles\/osm/, ''),
+        headers: {
+          'User-Agent': 'PadukuhanRegedegWeb/1.0',
+        },
+      },
+      '/_tiles/carto': {
+        target: 'https://a.basemaps.cartocdn.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/_tiles\/carto/, ''),
+      },
+      '/_tiles/satelit': {
+        target: 'https://server.arcgisonline.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/_tiles\/satelit/, ''),
+      },
+    },
+  },
 });
