@@ -345,8 +345,9 @@ function renderLayout() {
         <div class="container footer-inner">
           <div>
             <a class="brand footer-brand" href="index.html">
-              <span class="brand-mark" aria-hidden="true">R</span>
-              <span>Padukuhan <strong>Regedeg</strong></span>
+              <span class="brand-text">
+                <strong>Padukuhan Regedeg</strong>
+              </span>
             </a>
             <p>Kalurahan Giripanggung, Kapanewon Tepus<br>Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta</p>
           </div>
@@ -514,19 +515,44 @@ function renderHome() {
     const total = padukuhan.potentials.length;
     const items = [0, 1, 2].map((i) => padukuhan.potentials[(offset + i) % total]);
     potentials.innerHTML = items
-      .map((item) =>
-        amberCardHtml({
-          meta: item.category,
-          title: item.title,
-          description: item.description,
-          image: item.image,
-          alt: `Foto rujukan ${item.category} di Gunungkidul, bukan dokumentasi Regedeg`,
-          credit: item.credit,
-          source: item.source,
-          infoSource: item.infoSource,
-          infoSourceLabel: item.infoSourceLabel,
-        }),
-      )
+      .map((item, index) => {
+        const isFeatured = index === 0;
+        const isPrimaryHighlight = item.title === 'Telaga Towati';
+        const sourceUrl = item.infoSource ? padukuhan.sources[item.infoSource] || item.infoSource : null;
+        return `
+          <article class="spotlight-card ${isFeatured ? 'is-featured' : ''}">
+            <div class="spotlight-media">
+              <img
+                src="${escapeHtml(item.image)}"
+                alt="${escapeHtml(item.alt || `Foto rujukan ${item.category} di Gunungkidul, bukan dokumentasi Regedeg`)}"
+                loading="lazy"
+              >
+              ${isPrimaryHighlight ? '<span class="spotlight-ribbon">Sorotan Utama</span>' : ''}
+            </div>
+            <div class="spotlight-body">
+              <span class="spotlight-badge">${escapeHtml(item.category)}</span>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.description)}</p>
+              ${
+                sourceUrl || item.credit
+                  ? `<div class="spotlight-foot">
+                      ${
+                        sourceUrl
+                          ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.infoSourceLabel || 'Sumber data')}</a>`
+                          : ''
+                      }
+                      ${
+                        item.credit
+                          ? `<span class="spotlight-credit">Foto: <a href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.credit)}</a></span>`
+                          : ''
+                      }
+                    </div>`
+                  : ''
+              }
+            </div>
+          </article>
+        `;
+      })
       .join('');
   };
   drawPotentials();
@@ -547,11 +573,10 @@ function renderHome() {
         const pending = isMissing(item.value);
         return `
           <div class="stat-item">
-            <span class="stat-label">${escapeHtml(item.label)}</span>
             <strong class="stat-value ${pending ? 'is-pending' : ''}">
-              ${pending ? 'Belum terdata' : escapeHtml(item.value)}
+              ${pending ? 'Belum terdata' : `${escapeHtml(item.value)} ${escapeHtml(item.unit)}`}
             </strong>
-            <span class="stat-unit">${pending ? '[PLACEHOLDER]' : escapeHtml(item.unit)}</span>
+            <span class="stat-label">${escapeHtml(item.label)}</span>
           </div>
         `;
       })
@@ -567,7 +592,7 @@ function renderHome() {
   if (!catalog) return;
 
   if (umkm.length) {
-    catalog.innerHTML = umkm
+    catalog.innerHTML = `<div class="umkm-showcase-cards">${umkm
       .slice(0, 2)
       .map((item) => {
         const wa = whatsappUrl(
@@ -584,36 +609,31 @@ function renderHome() {
             : '<p><span class="status-badge">Kontak menyusul [PLACEHOLDER]</span></p>',
         });
       })
-      .join('');
+      .join('')}</div>`;
   } else {
     const highlight = umkmHighlights[0];
     catalog.innerHTML = `
-      ${
-        highlight
-          ? amberCardHtml({
-              meta: 'Kegiatan tercatat',
-              title: highlight.title,
-              description: highlight.description,
-              image: '/images/gunungkidul-fields.jpg',
-              alt: 'Foto rujukan lahan pertanian di Gunungkidul',
-              credit: 'Rovitavare · CC BY-SA 4.0',
-              source: 'https://commons.wikimedia.org/wiki/File:Corn_fields_in_a_rocky_valley.jpg',
-              infoSource: highlight.source,
-              infoSourceLabel: highlight.sourceLabel,
-            })
-          : ''
-      }
-      ${amberCardHtml({
-        meta: 'Status katalog',
-        title: 'Katalog UMKM Sedang Disiapkan',
-        description:
-          'Daftar produk, harga, foto asli, dan nomor WhatsApp penjual akan tampil setelah dikonfirmasi langsung dengan warga.',
-        image: '/images/gunungkidul-tiwul.jpg',
-        alt: 'Foto tiwul khas Gunungkidul sebagai referensi pangan daerah',
-        credit: 'PL09Puryono · CC BY-SA 3.0',
-        source: 'https://commons.wikimedia.org/wiki/File:Tiwul.JPG',
-        extraHtml: '<p><span class="status-badge">[PLACEHOLDER]</span></p>',
-      })}
+      <article class="umkm-feature-card">
+        <div class="umkm-feature-body">
+          <span class="umkm-feature-badge">Kegiatan Ekonomi Tercatat</span>
+          <h3>${escapeHtml(highlight?.title || 'KWT Ngudi Rahayu Regedeg')}</h3>
+          <p>Kelompok Wanita Tani (KWT) Ngudi Rahayu mengelola budidaya cabai pekarangan dan lahan kering bersama penyuluh pertanian BPP Tepus untuk mendukung ketahanan pangan dan pendapatan rumah tangga warga.</p>
+          <div class="umkm-feature-foot">
+            ${
+              highlight?.source
+                ? `<a class="umkm-source-link" href="${escapeHtml(highlight.source)}" target="_blank" rel="noopener noreferrer">
+                    <span>Sumber: Catatan BPP Tepus</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>`
+                : '<span></span>'
+            }
+            <span class="umkm-empty-pill">Daftar produk jualan warga belum tersedia</span>
+          </div>
+        </div>
+        <div class="umkm-feature-media">
+          <img src="/images/kwt-cabai-regedeg.jpg" alt="Hasil panen cabai Kelompok Wanita Tani di keranjang bambu" loading="lazy">
+        </div>
+      </article>
     `;
   }
 }
