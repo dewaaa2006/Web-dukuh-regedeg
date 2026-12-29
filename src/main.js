@@ -1260,10 +1260,16 @@ function renderPengurus() {
     return clean ? clean.charAt(0).toUpperCase() : 'R';
   };
 
-  const renderAvatar = (photo, name) =>
-    photo
-      ? `<img class="org-avatar-img" src="${escapeHtml(photo)}" alt="Foto ${escapeHtml(name)}" loading="lazy">`
-      : `<div class="org-avatar-fallback" aria-hidden="true">${escapeHtml(getInitials(name))}</div>`;
+  const renderAvatar = (photo, name) => `
+    <div class="org-avatar-inner">
+      ${
+        photo
+          ? `<img class="org-avatar-img" src="${escapeHtml(photo)}" alt="Foto ${escapeHtml(name)}" loading="lazy">`
+          : `<div class="org-avatar-fallback" aria-hidden="true">${escapeHtml(getInitials(name))}</div>`
+      }
+    </div>
+    <img class="org-frame-overlay" src="/images/bingkai-pengurus.png" alt="" aria-hidden="true" loading="lazy">
+  `;
 
   const renderNode = ({ role, name, photo, phone, area, isTop = false }) => {
     const wa = whatsappUrl(phone);
@@ -1285,9 +1291,7 @@ function renderPengurus() {
   };
 
   const dukuh = padukuhan.dukuh;
-  const midRoles = padukuhan.rt.filter(
-    (item) => item.label === 'Ketua RW' || item.label === 'LPMP',
-  );
+  const midRoles = padukuhan.rt.filter((item) => item.label === 'Ketua RW');
   const rtRoles = padukuhan.rt.filter((item) => item.label.startsWith('RT '));
 
   root.innerHTML = `
