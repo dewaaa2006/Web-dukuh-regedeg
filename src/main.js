@@ -286,8 +286,7 @@ function setupNavigationSystem() {
 
 const pages = [
   ['index.html', 'Beranda', 'home'],
-  ['profil.html', 'Profil & Kegiatan', 'profil'],
-  ['pengurus.html', 'Pengurus Padukuhan', 'pengurus'],
+  ['profil.html', 'Profil Desa', 'profil'],
   ['umkm.html', 'UMKM Warga', 'umkm'],
   ['peta.html', 'Peta Padukuhan', 'peta'],
   ['berita.html', 'Berita', 'berita'],
@@ -712,6 +711,8 @@ function renderProfile() {
       )
       .join('');
   }
+
+  renderPengurus();
 }
 
 // ============================================================================
