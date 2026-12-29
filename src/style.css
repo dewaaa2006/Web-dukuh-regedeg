@@ -2295,4 +2295,15 @@ a.quick-icon-item:hover .quick-icon-svg {
   border: 1px solid rgba(22, 38, 74, 0.08);
 }
 
+.service-actions {
+  margin-top: 12px;
+}
+
+.service-actions .pill-btn {
+  min-height: 36px;
+  padding: 7px 14px;
+  font-size: 12px;
+}
+
+
 

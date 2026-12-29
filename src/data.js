@@ -125,10 +125,10 @@ export const padukuhan = {
   services: [
     {
       name: 'Puspagada',
-      logo: '/images/logos/gunungkidul.png',
+      logo: '/images/logos/puspagada.jpg',
       phone: '+62 859-4063-8952',
       whatsapp: '+62 859-4063-8952',
-      note: 'Layanan pengaduan / informasi',
+      note: 'Pusat Pembelajaran Keluarga · Layanan pengaduan',
     },
     {
       name: 'Pemerintah Kalurahan Giripanggung',
@@ -138,7 +138,6 @@ export const padukuhan = {
       source: 'https://desagiripanggung.gunungkidulkab.go.id/first/wilayah',
     },
     { name: 'Puskesmas Tepus', logo: '/images/logos/puskesmas.svg', phone: null },
-    { name: 'Bidan desa', logo: '/images/logos/puskesmas.svg', phone: null },
     {
       name: 'Polsek Tepus (POLRI)',
       logo: '/images/logos/polri.png',
