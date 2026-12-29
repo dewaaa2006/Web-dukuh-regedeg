@@ -16,6 +16,8 @@ export const padukuhan = {
     url: 'https://www.instagram.com/kim_padukuhanregedeg?evlk=bWt5cGZrY2p4ZXcz',
   },
   sources: {
+    sejarah: 'https://desagiripanggung.gunungkidulkab.go.id/first/artikel/57',
+    batas: 'https://eprints.uad.ac.id/5834/2/BAB%20I.pdf#page=2',
     wilayah: 'https://desagiripanggung.gunungkidulkab.go.id/first/wilayah',
     dukuh: 'https://desagiripanggung.gunungkidulkab.go.id/assets/files/dokumen/Data%20Pamong.pdf',
     posyandu: 'https://desagiripanggung.gunungkidulkab.go.id/first/artikel/3508-Posyandu-Mawar-Merah-Padukuhan-Regedeg-Laksanakan-ILP--Penimbangan-Balita--dan-Kunjungan-Rumah',
@@ -34,8 +36,8 @@ export const padukuhan = {
   profile: {
     overview:
       'Regedeg merupakan padukuhan di Kalurahan Giripanggung, Kapanewon Tepus, Kabupaten Gunungkidul. Data wilayah Kalurahan mencatat 628 penduduk dalam 181 KK dan 5 RT. Kegiatan pertanian setempat yang terdokumentasi mencakup cabai, padi, dan jagung.',
-    history: null,
-    boundaries: null,
+    history: 'Dalam sejarah Kalurahan Giripanggung, Regedeg tercatat sebagai salah satu padukuhan di wilayah Kalurahan Gupakan. Pada 20 Januari 1947, Kalurahan Gupakan dan Klepu digabung menjadi Kalurahan Giripanggung. Riwayat asal-usul nama Regedeg belum terdokumentasi dalam sumber yang ditemukan.',
+    boundaries: 'Arsip profil KKN menyebut Karang Gebang di barat, Klepu di timur, Mranggen di utara, dan Bolang di selatan. Penyebutan wilayah dalam arsip kurang jelas, sehingga batas Padukuhan Regedeg ini masih perlu dikonfirmasi kepada pengurus.',
     livelihoods:
       'KWT Ngudi Rahayu Regedeg tercatat menanam dan memanen cabai pada 2026. Kelompok tani Regedeg juga mengikuti pengubinan padi dan jagung bersama BPP Tepus. Data ini menunjukkan kegiatan pertanian yang tercatat, bukan daftar seluruh mata pencaharian warga.',
   },
@@ -64,7 +66,7 @@ export const padukuhan = {
       title: 'Kenduri Rasul / Rasulan',
       category: 'Budaya',
       description:
-        'Tradisi bersih dusun tahunan. Catatan Kalurahan menyebut pelaksanaan pada Rabu Legi; tanggal Masehi berubah setiap tahun.',
+        'Tradisi bersih dusun. Jadwal pelaksanaan menyesuaikan.',
       image: '/images/gunungkidul-rasulan.jpg',
       credit: 'Moentatoz · CC BY-SA 4.0',
       source: 'https://commons.wikimedia.org/wiki/File:Rasulan_2.jpg',
@@ -86,34 +88,34 @@ export const padukuhan = {
   routines: [
     {
       title: 'Posyandu balita, remaja, dan lansia',
-      schedule: 'Kegiatan terdokumentasi 7 Maret 2026; jadwal berikutnya mengikuti pengumuman kader.',
+      schedule: 'Setiap tanggal 5',
       location: 'Balai Padukuhan Regedeg',
       source: 'posyandu',
-      sourceLabel: 'Catatan kegiatan Kalurahan, 2026',
+      sourceLabel: 'Dokumentasi kegiatan Kalurahan, 2026',
     },
     {
       title: 'Kerja bakti lingkungan',
-      schedule: null,
+      schedule: 'Sabtu pagi',
       location: null,
     },
     {
       title: 'Pertemuan warga / rapat RT',
-      schedule: null,
+      schedule: 'Malam Minggu Pon',
       location: null,
     },
     {
       title: 'Rasulan / Kenduri Rasul',
-      schedule: 'Agenda tahunan pada Rabu Legi; tanggal Masehi berubah setiap tahun.',
+      schedule: 'Menyesuaikan',
       location: 'Balai Padukuhan Regedeg',
       source: 'rasulan',
-      sourceLabel: 'Catatan kegiatan Kalurahan, 2026',
+      sourceLabel: 'Dokumentasi kegiatan Kalurahan, 2026',
     },
   ],
   dukuh: {
     name: 'Suranto',
     phone: null,
     address: 'Balai Padukuhan Regedeg, Kalurahan Giripanggung, Kapanewon Tepus, Kabupaten Gunungkidul, DIY',
-    serviceHours: null,
+    serviceHours: '24 jam',
     latitude: -8.0868329,
     longitude: 110.6805279,
   },

@@ -661,7 +661,7 @@ function renderProfile() {
 
   const overviewSource = document.querySelector('[data-profile-source]');
   if (overviewSource) {
-    overviewSource.innerHTML = `Sumber resmi: <a href="${padukuhan.sources.wilayah}" target="_blank" rel="noopener noreferrer">Data wilayah Kalurahan Giripanggung</a>, <a href="${padukuhan.sources.kwt}" target="_blank" rel="noopener noreferrer">KWT Ngudi Rahayu</a>, dan <a href="${padukuhan.sources.agriculture}" target="_blank" rel="noopener noreferrer">catatan kelompok tani Regedeg (2026)</a>.`;
+    overviewSource.innerHTML = `Sumber resmi: <a href="${padukuhan.sources.wilayah}" target="_blank" rel="noopener noreferrer">Data wilayah Kalurahan Giripanggung</a>, <a href="${padukuhan.sources.kwt}" target="_blank" rel="noopener noreferrer">KWT Ngudi Rahayu</a>, dan <a href="${padukuhan.sources.agriculture}" target="_blank" rel="noopener noreferrer">catatan kelompok tani Regedeg (2026)</a>. <a href="${padukuhan.sources.sejarah}" target="_blank" rel="noopener noreferrer">Sejarah Kalurahan</a> · <a href="${padukuhan.sources.batas}" target="_blank" rel="noopener noreferrer">Arsip profil KKN UAD</a>.`;
   }
 
   const potentials = document.querySelector('[data-profile-potentials]');
@@ -1129,7 +1129,7 @@ function renderContacts() {
 
   const dukuhSource = document.querySelector('[data-dukuh-source]');
   if (dukuhSource) {
-    dukuhSource.innerHTML = `Nama Dukuh mengacu pada <a href="${padukuhan.sources.dukuh}" target="_blank" rel="noopener noreferrer">daftar pamong Kalurahan Giripanggung</a>. Nomor WhatsApp dan jam layanan menunggu konfirmasi.`;
+    dukuhSource.innerHTML = `Nama Dukuh mengacu pada <a href="${padukuhan.sources.dukuh}" target="_blank" rel="noopener noreferrer">daftar pamong Kalurahan Giripanggung</a>.${dukuh.phone ? '' : ' Nomor WhatsApp menunggu konfirmasi.'}`;
   }
 
   const actions = document.querySelector('[data-dukuh-actions]');
