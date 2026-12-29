@@ -1232,12 +1232,13 @@ function renderBerita() {
     igLink.href = padukuhan.instagram.url;
   }
 
-  const existing = document.querySelector('script[src="https://elfsightcdn.com/platform.js"]');
+  const existing = document.querySelector('script[data-elfsight-platform]');
   if (!existing) {
     const script = document.createElement('script');
     script.src = 'https://elfsightcdn.com/platform.js';
     script.async = true;
-    document.body.appendChild(script);
+    script.dataset.elfsightPlatform = 'true';
+    document.head.appendChild(script);
   } else if (window.eapps?.reinit) {
     window.eapps.reinit();
   }
