@@ -125,7 +125,6 @@ export const padukuhan = {
     { label: 'RT 03', name: 'Bapak Purwanto', photo: null, phone: null, area: null },
     { label: 'RT 04', name: 'Bapak Subardi', photo: null, phone: null, area: null },
     { label: 'RT 05', name: 'Bapak Jumiyo', photo: null, phone: null, area: null },
-    { label: 'LPMP', name: 'Bapak Jumari', photo: null, phone: null, area: 'Padukuhan Regedeg' },
   ],
   services: [
     {
