@@ -109,6 +109,7 @@ function updateActiveLinks(pageId) {
     peta: 'peta.html',
     kontak: 'kontak.html',
     berita: 'berita.html',
+    pengurus: 'pengurus.html',
   };
   const targetFile = pageMap[pageId] || 'index.html';
 
@@ -286,6 +287,7 @@ function setupNavigationSystem() {
 const pages = [
   ['index.html', 'Beranda', 'home'],
   ['profil.html', 'Profil & Kegiatan', 'profil'],
+  ['pengurus.html', 'Pengurus Padukuhan', 'pengurus'],
   ['umkm.html', 'UMKM Warga', 'umkm'],
   ['peta.html', 'Peta Padukuhan', 'peta'],
   ['berita.html', 'Berita', 'berita'],
@@ -1178,11 +1180,15 @@ function renderContacts() {
   if (services) {
     services.innerHTML = padukuhan.services
       .map((service) => {
-        const wa = whatsappUrl(service.whatsapp);
-        const telPrimary = service.phone ? service.phone.replace(/[^+\d]/g, '') : '';
-        const telSecondary = service.secondaryPhone
-          ? service.secondaryPhone.replace(/[^+\d]/g, '')
-          : '';
+        const isMobileNumber = (value) =>
+          Boolean(value) && /^(08|628)/.test(String(value).replace(/\D/g, ''));
+        const waTarget =
+          service.whatsapp ||
+          (isMobileNumber(service.secondaryPhone) ? service.secondaryPhone : null) ||
+          (isMobileNumber(service.phone) ? service.phone : null);
+        const wa = whatsappUrl(waTarget);
+        const telPrimary =
+          !service.waOnly && service.phone ? service.phone.replace(/[^+\d]/g, '') : '';
         return `
           <article class="service-card">
             <div class="service-card-head">
@@ -1198,11 +1204,10 @@ function renderContacts() {
             }</p>
             ${service.note ? `<p class="note" style="margin-top:4px">${escapeHtml(service.note)}</p>` : ''}
             ${
-              telPrimary || telSecondary || wa || service.email
+              telPrimary || wa || service.email
                 ? `<div class="button-row service-actions">
                     ${wa ? `<a class="pill-btn pill-btn-navy" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}
                     ${telPrimary ? `<a class="pill-btn" href="tel:${escapeHtml(telPrimary)}">Telepon</a>` : ''}
-                    ${telSecondary ? `<a class="pill-btn" href="tel:${escapeHtml(telSecondary)}">Nomor 2</a>` : ''}
                     ${service.email ? `<a class="pill-btn" href="mailto:${escapeHtml(service.email)}">Email</a>` : ''}
                   </div>`
                 : ''
@@ -1244,6 +1249,97 @@ function renderBerita() {
   }
 }
 
+function renderPengurus() {
+  const root = document.querySelector('[data-org-chart]');
+  if (!root) return;
+
+  const getInitials = (name = '') => {
+    const clean = String(name)
+      .replace(/^Bapak\s+/i, '')
+      .trim();
+    return clean ? clean.charAt(0).toUpperCase() : 'R';
+  };
+
+  const renderAvatar = (photo, name) =>
+    photo
+      ? `<img class="org-avatar-img" src="${escapeHtml(photo)}" alt="Foto ${escapeHtml(name)}" loading="lazy">`
+      : `<div class="org-avatar-fallback" aria-hidden="true">${escapeHtml(getInitials(name))}</div>`;
+
+  const renderNode = ({ role, name, photo, phone, area, isTop = false }) => {
+    const wa = whatsappUrl(phone);
+    return `
+      <article class="org-node ${isTop ? 'org-node-dukuh' : ''}">
+        <div class="org-avatar">${renderAvatar(photo, name)}</div>
+        <span class="org-role">${escapeHtml(role)}</span>
+        <h3 class="org-name">${escapeHtml(name || 'Belum diisi [PLACEHOLDER]')}</h3>
+        ${area ? `<p class="org-area">${escapeHtml(area)}</p>` : ''}
+        <div class="org-actions">
+          ${
+            wa
+              ? `<a class="pill-btn pill-btn-navy" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`
+              : '<span class="org-pending">Kontak menyusul</span>'
+          }
+        </div>
+      </article>
+    `;
+  };
+
+  const dukuh = padukuhan.dukuh;
+  const midRoles = padukuhan.rt.filter(
+    (item) => item.label === 'Ketua RW' || item.label === 'LPMP',
+  );
+  const rtRoles = padukuhan.rt.filter((item) => item.label.startsWith('RT '));
+
+  root.innerHTML = `
+    <div class="org-tier org-tier-top">
+      ${renderNode({
+        role: 'Dukuh Regedeg',
+        name: dukuh.name ? `Bapak ${dukuh.name}` : 'Dukuh Regedeg',
+        photo: dukuh.photo,
+        phone: dukuh.phone,
+        area: 'Kepala Kewilayahan Padukuhan Regedeg',
+        isTop: true,
+      })}
+    </div>
+
+    <div class="org-stem" aria-hidden="true"></div>
+
+    ${
+      midRoles.length
+        ? `<div class="org-tier org-tier-mid">
+            ${midRoles
+              .map((item) =>
+                renderNode({
+                  role: item.label,
+                  name: item.name,
+                  photo: item.photo,
+                  phone: item.phone,
+                  area: item.area,
+                }),
+              )
+              .join('')}
+          </div>
+          <div class="org-stem" aria-hidden="true"></div>`
+        : ''
+    }
+
+    <div class="org-tier-label">Ketua Rukun Tetangga (RT)</div>
+    <div class="org-tier org-tier-rt">
+      ${rtRoles
+        .map((item) =>
+          renderNode({
+            role: item.label,
+            name: item.name,
+            photo: item.photo,
+            phone: item.phone,
+            area: item.area,
+          }),
+        )
+        .join('')}
+    </div>
+  `;
+}
+
 // ============================================================================
 // INISIALISASI
 // ============================================================================
@@ -1251,6 +1347,7 @@ function renderBerita() {
 const pageRenderers = {
   home: renderHome,
   profil: renderProfile,
+  pengurus: renderPengurus,
   umkm: renderUmkm,
   peta: renderMap,
   berita: renderBerita,

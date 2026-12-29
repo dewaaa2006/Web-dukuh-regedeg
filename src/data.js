@@ -111,6 +111,7 @@ export const padukuhan = {
   ],
   dukuh: {
     name: 'Suranto',
+    photo: null,
     phone: null,
     address: 'Balai Padukuhan Regedeg, Kalurahan Giripanggung, Kapanewon Tepus, Kabupaten Gunungkidul, DIY',
     serviceHours: null,
@@ -118,13 +119,13 @@ export const padukuhan = {
     longitude: 110.6805279,
   },
   rt: [
-    { label: 'Ketua RW', name: 'Bapak Triyanto', phone: null, area: 'Padukuhan Regedeg' },
-    { label: 'RT 01', name: 'Bapak Sungadi', phone: null, area: null },
-    { label: 'RT 02', name: 'Bapak Jumarno', phone: null, area: null },
-    { label: 'RT 03', name: 'Bapak Purwanto', phone: null, area: null },
-    { label: 'RT 04', name: 'Bapak Subardi', phone: null, area: null },
-    { label: 'RT 05', name: 'Bapak Jumiyo', phone: null, area: null },
-    { label: 'LPMP', name: 'Bapak Jumari', phone: null, area: 'Padukuhan Regedeg' },
+    { label: 'Ketua RW', name: 'Bapak Triyanto', photo: null, phone: null, area: 'Padukuhan Regedeg' },
+    { label: 'RT 01', name: 'Bapak Sungadi', photo: null, phone: null, area: null },
+    { label: 'RT 02', name: 'Bapak Jumarno', photo: null, phone: null, area: null },
+    { label: 'RT 03', name: 'Bapak Purwanto', photo: null, phone: null, area: null },
+    { label: 'RT 04', name: 'Bapak Subardi', photo: null, phone: null, area: null },
+    { label: 'RT 05', name: 'Bapak Jumiyo', photo: null, phone: null, area: null },
+    { label: 'LPMP', name: 'Bapak Jumari', photo: null, phone: null, area: 'Padukuhan Regedeg' },
   ],
   services: [
     {
@@ -147,7 +148,8 @@ export const padukuhan = {
       logo: '/images/logos/polri.png',
       phone: '110',
       secondaryPhone: '0813-2704-6217',
-      note: 'Kapolsek Tepus: 0813-2704-6217',
+      whatsapp: '0813-2704-6217',
+      note: 'POLRI 110 · Kapolsek Tepus',
     },
     {
       name: 'Bhabinkamtibmas',
@@ -175,13 +177,15 @@ export const padukuhan = {
       logo: '/images/logos/bpbd.png',
       phone: '0274-394091',
       secondaryPhone: '0851-7988-1580',
-      note: 'Pusdalops: 0274-394091 · TRC: 0851-7988-1580',
+      whatsapp: '0851-7988-1580',
+      note: 'Pusdalops & TRC Gunungkidul',
     },
     {
       name: 'UPT. Pemadam Kebakaran',
       logo: '/images/logos/damkar.png',
       phone: '0274-394113',
       secondaryPhone: '0811-2657-113',
+      whatsapp: '0811-2657-113',
       note: 'Darurat kebakaran Gunungkidul',
     },
     {
@@ -189,6 +193,7 @@ export const padukuhan = {
       logo: '/images/logos/psc119.svg',
       phone: '0821-3713-7119',
       whatsapp: '0821-3713-7119',
+      waOnly: true,
       note: 'Khusus WhatsApp (WA Only)',
     },
     {
@@ -196,6 +201,7 @@ export const padukuhan = {
       logo: '/images/logos/pmi.svg',
       phone: '0274-394118',
       secondaryPhone: '0811-2653-118',
+      whatsapp: '0811-2653-118',
       note: 'Palang Merah Indonesia',
     },
     {
@@ -203,6 +209,7 @@ export const padukuhan = {
       logo: '/images/logos/basarnas.png',
       phone: '0274-6498080',
       secondaryPhone: '0821-2997-8883',
+      whatsapp: '0821-2997-8883',
       note: 'SAR & penyelamatan',
     },
     {
