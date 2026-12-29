@@ -2305,5 +2305,12 @@ a.quick-icon-item:hover .quick-icon-svg {
   font-size: 12px;
 }
 
+.footer-ig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
 
 

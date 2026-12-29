@@ -14,6 +14,7 @@ export default defineConfig({
         umkm: resolve(import.meta.dirname, 'src/umkm.html'),
         peta: resolve(import.meta.dirname, 'src/peta.html'),
         kontak: resolve(import.meta.dirname, 'src/kontak.html'),
+        berita: resolve(import.meta.dirname, 'src/berita.html'),
       },
     },
   },
