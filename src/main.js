@@ -312,8 +312,10 @@ function renderLayout() {
       <header class="site-header" data-header-bar>
         <div class="container header-inner">
           <a class="brand" href="index.html" aria-label="Padukuhan Regedeg, beranda">
-            <span class="brand-mark" aria-hidden="true">R</span>
-            <span>Padukuhan <strong>Regedeg</strong></span>
+            <span class="brand-text">
+              <strong>Padukuhan Regedeg</strong>
+              <span class="brand-sub">Giripanggung · Tepus</span>
+            </span>
           </a>
 
           <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">${navLinks}</nav>
@@ -343,8 +345,9 @@ function renderLayout() {
         <div class="container footer-inner">
           <div>
             <a class="brand footer-brand" href="index.html">
-              <span class="brand-mark" aria-hidden="true">R</span>
-              <span>Padukuhan <strong>Regedeg</strong></span>
+              <span class="brand-text">
+                <strong>Padukuhan Regedeg</strong>
+              </span>
             </a>
             <p>Kalurahan Giripanggung, Kapanewon Tepus<br>Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta</p>
           </div>
@@ -451,93 +454,59 @@ const amberCardHtml = ({ meta, title, description, image, alt, credit, source, i
 // HALAMAN BERANDA
 // ============================================================================
 
-const quickIconItems = {
-  pengunjung: [
+function buildQuickStatItems() {
+  const penduduk = padukuhan.stats.find((s) => s.label === 'Penduduk');
+  const kk = padukuhan.stats.find((s) => s.label === 'Kepala keluarga');
+  const rt = padukuhan.stats.find((s) => s.label === 'Rukun tetangga');
+  const verifiedCount = places.filter(
+    (item) => Number.isFinite(item.latitude) && Number.isFinite(item.longitude),
+  ).length;
+
+  return [
     {
-      label: 'Profil Wilayah',
-      href: 'profil.html',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
+      value: penduduk?.value ?? '—',
+      unit: penduduk?.unit || 'jiwa',
+      label: 'Penduduk Regedeg',
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     },
     {
-      label: 'Telaga & Wisata',
-      href: 'profil.html#potensi',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17c3-2 6 2 9 0s6 2 9 0"/><path d="M3 21c3-2 6 2 9 0s6 2 9 0"/><path d="M12 3l4 8H8l4-8z"/></svg>',
+      value: kk?.value ?? '—',
+      unit: kk?.unit || 'KK',
+      label: 'Kepala Keluarga',
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>',
     },
     {
-      label: 'UMKM Warga',
-      href: 'umkm.html',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l1-5h16l1 5"/><path d="M5 9v11h14V9"/><path d="M9 14h6"/></svg>',
+      value: rt?.value ?? '—',
+      unit: rt?.unit || 'RT',
+      label: 'Wilayah RT 01–05',
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
     },
     {
-      label: 'Peta Lokasi',
-      href: 'peta.html',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+      value: verifiedCount,
+      unit: 'titik',
+      label: 'Lokasi GPS di peta',
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
     },
-  ],
-  warga: [
-    {
-      label: 'Kontak Dukuh',
-      href: 'kontak.html',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>',
-    },
-    {
-      label: 'Daftar Ketua RT',
-      href: 'kontak.html#daftar-rt',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-    },
-    {
-      label: 'Jadwal Rutin',
-      href: 'profil.html#kegiatan',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-    },
-    {
-      label: 'Nomor Layanan',
-      href: 'kontak.html#layanan',
-      icon: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-    },
-  ],
-};
+  ];
+}
 
 function renderHome() {
-  const tabsContainer = document.querySelector('[data-quick-tabs]');
   const iconsContainer = document.querySelector('[data-quick-icons]');
-  let activeTab = 'pengunjung';
-
-  const drawQuickBar = () => {
-    if (tabsContainer) {
-      if (!tabsContainer.querySelector('[data-tab]')) {
-        tabsContainer.innerHTML = `
-          <button type="button" class="quick-tab" data-tab="pengunjung">Untuk Pengunjung</button>
-          <button type="button" class="quick-tab" data-tab="warga">Untuk Warga</button>
-        `;
-        tabsContainer.querySelectorAll('[data-tab]').forEach((btn) =>
-          btn.addEventListener('click', () => {
-            activeTab = btn.dataset.tab;
-            drawQuickBar();
-          }),
-        );
-      }
-      tabsContainer.querySelectorAll('[data-tab]').forEach((btn) => {
-        const selected = btn.dataset.tab === activeTab;
-        btn.classList.toggle('is-active', selected);
-        btn.setAttribute('aria-pressed', String(selected));
-      });
-    }
-
-    if (iconsContainer) {
-      iconsContainer.innerHTML = quickIconItems[activeTab]
-        .map(
-          (item) => `
-            <a class="quick-icon-item" href="${item.href}">
-              <div class="quick-icon-svg" aria-hidden="true">${item.icon}</div>
-              <span>${escapeHtml(item.label)}</span>
-            </a>
-          `,
-        )
-        .join('');
-    }
-  };
-  drawQuickBar();
+  if (iconsContainer) {
+    iconsContainer.innerHTML = buildQuickStatItems()
+      .map(
+        (item) => `
+          <div class="quick-icon-item quick-stat-item">
+            <div class="quick-icon-svg" aria-hidden="true">${item.icon}</div>
+            <div class="quick-icon-text">
+              <strong class="quick-stat-value">${escapeHtml(item.value)} <span class="quick-stat-unit">${escapeHtml(item.unit)}</span></strong>
+              <span class="quick-icon-sub">${escapeHtml(item.label)}</span>
+            </div>
+          </div>
+        `,
+      )
+      .join('');
+  }
 
   const potentials = document.querySelector('[data-home-potentials]');
   let offset = 0;
@@ -546,19 +515,44 @@ function renderHome() {
     const total = padukuhan.potentials.length;
     const items = [0, 1, 2].map((i) => padukuhan.potentials[(offset + i) % total]);
     potentials.innerHTML = items
-      .map((item) =>
-        amberCardHtml({
-          meta: item.category,
-          title: item.title,
-          description: item.description,
-          image: item.image,
-          alt: `Foto rujukan ${item.category} di Gunungkidul, bukan dokumentasi Regedeg`,
-          credit: item.credit,
-          source: item.source,
-          infoSource: item.infoSource,
-          infoSourceLabel: item.infoSourceLabel,
-        }),
-      )
+      .map((item, index) => {
+        const isFeatured = index === 0;
+        const isPrimaryHighlight = item.title === 'Telaga Towati';
+        const sourceUrl = item.infoSource ? padukuhan.sources[item.infoSource] || item.infoSource : null;
+        return `
+          <article class="spotlight-card ${isFeatured ? 'is-featured' : ''}">
+            <div class="spotlight-media">
+              <img
+                src="${escapeHtml(item.image)}"
+                alt="${escapeHtml(item.alt || `Foto rujukan ${item.category} di Gunungkidul, bukan dokumentasi Regedeg`)}"
+                loading="lazy"
+              >
+              ${isPrimaryHighlight ? '<span class="spotlight-ribbon">Sorotan Utama</span>' : ''}
+            </div>
+            <div class="spotlight-body">
+              <span class="spotlight-badge">${escapeHtml(item.category)}</span>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.description)}</p>
+              ${
+                sourceUrl || item.credit
+                  ? `<div class="spotlight-foot">
+                      ${
+                        sourceUrl
+                          ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.infoSourceLabel || 'Sumber data')}</a>`
+                          : ''
+                      }
+                      ${
+                        item.credit
+                          ? `<span class="spotlight-credit">Foto: <a href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.credit)}</a></span>`
+                          : ''
+                      }
+                    </div>`
+                  : ''
+              }
+            </div>
+          </article>
+        `;
+      })
       .join('');
   };
   drawPotentials();
@@ -579,11 +573,10 @@ function renderHome() {
         const pending = isMissing(item.value);
         return `
           <div class="stat-item">
-            <span class="stat-label">${escapeHtml(item.label)}</span>
             <strong class="stat-value ${pending ? 'is-pending' : ''}">
-              ${pending ? 'Belum terdata' : escapeHtml(item.value)}
+              ${pending ? 'Belum terdata' : `${escapeHtml(item.value)} ${escapeHtml(item.unit)}`}
             </strong>
-            <span class="stat-unit">${pending ? '[PLACEHOLDER]' : escapeHtml(item.unit)}</span>
+            <span class="stat-label">${escapeHtml(item.label)}</span>
           </div>
         `;
       })
@@ -599,7 +592,7 @@ function renderHome() {
   if (!catalog) return;
 
   if (umkm.length) {
-    catalog.innerHTML = umkm
+    catalog.innerHTML = `<div class="umkm-showcase-cards">${umkm
       .slice(0, 2)
       .map((item) => {
         const wa = whatsappUrl(
@@ -616,34 +609,31 @@ function renderHome() {
             : '<p><span class="status-badge">Kontak menyusul [PLACEHOLDER]</span></p>',
         });
       })
-      .join('');
+      .join('')}</div>`;
   } else {
     const highlight = umkmHighlights[0];
     catalog.innerHTML = `
-      ${
-        highlight
-          ? amberCardHtml({
-              meta: 'Kegiatan tercatat',
-              title: highlight.title,
-              description: highlight.description,
-              image: '/images/kwt-ngudi-rahayu.jpg',
-              alt: 'Kegiatan KWT Ngudi Rahayu di lahan cabai Padukuhan Regedeg',
-              infoSource: highlight.source,
-              infoSourceLabel: highlight.sourceLabel,
-            })
-          : ''
-      }
-      ${amberCardHtml({
-        meta: 'Status katalog',
-        title: 'Katalog UMKM Sedang Disiapkan',
-        description:
-          'Daftar produk, harga, foto asli, dan nomor WhatsApp penjual akan tampil setelah dikonfirmasi langsung dengan warga.',
-        image: '/images/gunungkidul-tiwul.jpg',
-        alt: 'Foto tiwul khas Gunungkidul sebagai referensi pangan daerah',
-        credit: 'PL09Puryono · CC BY-SA 3.0',
-        source: 'https://commons.wikimedia.org/wiki/File:Tiwul.JPG',
-        extraHtml: '<p><span class="status-badge">[PLACEHOLDER]</span></p>',
-      })}
+      <article class="umkm-feature-card">
+        <div class="umkm-feature-body">
+          <span class="umkm-feature-badge">Kegiatan Ekonomi Tercatat</span>
+          <h3>${escapeHtml(highlight?.title || 'KWT Ngudi Rahayu Regedeg')}</h3>
+          <p>Kelompok Wanita Tani (KWT) Ngudi Rahayu mengelola budidaya cabai pekarangan dan lahan kering bersama penyuluh pertanian BPP Tepus untuk mendukung ketahanan pangan dan pendapatan rumah tangga warga.</p>
+          <div class="umkm-feature-foot">
+            ${
+              highlight?.source
+                ? `<a class="umkm-source-link" href="${escapeHtml(highlight.source)}" target="_blank" rel="noopener noreferrer">
+                    <span>Sumber: Catatan BPP Tepus</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>`
+                : '<span></span>'
+            }
+            <span class="umkm-empty-pill">Daftar produk jualan warga belum tersedia</span>
+          </div>
+        </div>
+        <div class="umkm-feature-media">
+          <img src="/images/kwt-cabai-regedeg.jpg" alt="Hasil panen cabai Kelompok Wanita Tani di keranjang bambu" loading="lazy">
+        </div>
+      </article>
     `;
   }
 }
