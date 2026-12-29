@@ -1182,12 +1182,16 @@ function renderContacts() {
               service.secondaryPhone ? ` · ${escapeHtml(service.secondaryPhone)}` : ''
             }</p>
             ${service.note ? `<p class="note" style="margin-top:4px">${escapeHtml(service.note)}</p>` : ''}
-            <p class="button-row" style="margin-top:8px">
-              ${telPrimary ? `<a href="tel:${escapeHtml(telPrimary)}">Telepon</a>` : ''}
-              ${telSecondary ? `<a href="tel:${escapeHtml(telSecondary)}">Nomor 2</a>` : ''}
-              ${wa ? `<a href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}
-            </p>
-            ${service.email ? `<p><a href="mailto:${escapeHtml(service.email)}">${escapeHtml(service.email)}</a></p>` : ''}
+            ${
+              telPrimary || telSecondary || wa || service.email
+                ? `<div class="button-row service-actions">
+                    ${wa ? `<a class="pill-btn pill-btn-navy" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}
+                    ${telPrimary ? `<a class="pill-btn" href="tel:${escapeHtml(telPrimary)}">Telepon</a>` : ''}
+                    ${telSecondary ? `<a class="pill-btn" href="tel:${escapeHtml(telSecondary)}">Nomor 2</a>` : ''}
+                    ${service.email ? `<a class="pill-btn" href="mailto:${escapeHtml(service.email)}">Email</a>` : ''}
+                  </div>`
+                : ''
+            }
             ${
               service.source
                 ? `<a class="data-source" href="${escapeHtml(service.source)}" target="_blank" rel="noopener noreferrer">Sumber data</a>`
