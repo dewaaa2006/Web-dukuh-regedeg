@@ -720,10 +720,7 @@ function renderUmkm() {
               <a class="data-source" href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.sourceLabel)}</a>
             </div>
             <figure>
-              <img src="/images/gunungkidul-fields.jpg" alt="Foto rujukan lahan pertanian di Gunungkidul, bukan lahan KWT Regedeg" loading="lazy">
-              <figcaption class="photo-credit">
-                Foto rujukan Gunungkidul · <a href="https://commons.wikimedia.org/wiki/File:Corn_fields_in_a_rocky_valley.jpg" target="_blank" rel="noopener noreferrer">Rovitavare · CC BY-SA 4.0</a>
-              </figcaption>
+              <img src="/images/kwt-ngudi-rahayu.jpg" alt="Kegiatan KWT Ngudi Rahayu di lahan cabai Padukuhan Regedeg" loading="lazy">
             </figure>
           </article>
         `,
@@ -1173,7 +1170,14 @@ function renderContacts() {
           : '';
         return `
           <article class="service-card">
-            <h3>${escapeHtml(service.name)}</h3>
+            <div class="service-card-head">
+              ${
+                service.logo
+                  ? `<img class="service-logo" src="${escapeHtml(service.logo)}" alt="Logo ${escapeHtml(service.name)}" loading="lazy">`
+                  : ''
+              }
+              <h3>${escapeHtml(service.name)}</h3>
+            </div>
             <p>${service.phone ? escapeHtml(service.phone) : 'Telepon: Belum diisi [PLACEHOLDER]'}${
               service.secondaryPhone ? ` · ${escapeHtml(service.secondaryPhone)}` : ''
             }</p>
