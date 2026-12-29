@@ -291,7 +291,7 @@ const pages = [
   ['umkm.html', 'UMKM Warga', 'umkm'],
   ['peta.html', 'Peta Padukuhan', 'peta'],
   ['berita.html', 'Berita', 'berita'],
-  ['kontak.html', 'Info Warga', 'kontak'],
+  ['kontak.html', 'Nomor Layanan Penting', 'kontak'],
 ];
 
 const svgIcon = {
