@@ -15,6 +15,7 @@ export default defineConfig({
         peta: resolve(import.meta.dirname, 'src/peta.html'),
         kontak: resolve(import.meta.dirname, 'src/kontak.html'),
         berita: resolve(import.meta.dirname, 'src/berita.html'),
+        pengurus: resolve(import.meta.dirname, 'src/pengurus.html'),
       },
     },
   },
