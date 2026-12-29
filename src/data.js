@@ -11,6 +11,10 @@ export const padukuhan = {
   kapanewon: 'Tepus',
   kabupaten: 'Gunungkidul',
   province: 'Daerah Istimewa Yogyakarta',
+  instagram: {
+    handle: '@kim_padukuhanregedeg',
+    url: 'https://www.instagram.com/kim_padukuhanregedeg?evlk=bWt5cGZrY2p4ZXcz',
+  },
   sources: {
     wilayah: 'https://desagiripanggung.gunungkidulkab.go.id/first/wilayah',
     dukuh: 'https://desagiripanggung.gunungkidulkab.go.id/assets/files/dokumen/Data%20Pamong.pdf',
