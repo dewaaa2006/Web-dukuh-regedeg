@@ -113,7 +113,7 @@ export const padukuhan = {
   ],
   dukuh: {
     name: 'Suranto',
-    photo: null,
+    photo: '/images/pengurus/dukuh.jpg',
     phone: null,
     address: 'Balai Padukuhan Regedeg, Kalurahan Giripanggung, Kapanewon Tepus, Kabupaten Gunungkidul, DIY',
     serviceHours: '24 jam',
@@ -121,12 +121,12 @@ export const padukuhan = {
     longitude: 110.6805279,
   },
   rt: [
-    { label: 'Ketua RW', name: 'Bapak Triyanto', photo: null, phone: null, area: 'Padukuhan Regedeg' },
-    { label: 'RT 01', name: 'Bapak Sungadi', photo: null, phone: null, area: null },
-    { label: 'RT 02', name: 'Bapak Jumarno', photo: null, phone: null, area: null },
-    { label: 'RT 03', name: 'Bapak Purwanto', photo: null, phone: null, area: null },
-    { label: 'RT 04', name: 'Bapak Subardi', photo: null, phone: null, area: null },
-    { label: 'RT 05', name: 'Bapak Jumiyo', photo: null, phone: null, area: null },
+    { label: 'Ketua RW 07', name: 'Bapak Triyanto', photo: '/images/pengurus/rw-07.jpg', phone: null, area: 'Padukuhan Regedeg' },
+    { label: 'RT 01', name: 'Bapak Sungadi', photo: '/images/pengurus/rt-01.jpg', phone: null, area: null },
+    { label: 'RT 02', name: 'Bapak Jumarno', photo: '/images/pengurus/rt-02.jpg', phone: null, area: null },
+    { label: 'RT 03', name: 'Bapak Purwanto', photo: '/images/pengurus/rt-03.jpg', phone: null, area: null },
+    { label: 'RT 04', name: 'Bapak Subardi', photo: '/images/pengurus/rt-04.jpg', phone: null, area: null },
+    { label: 'RT 05', name: 'Bapak Jumiyo', photo: '/images/pengurus/rt-05.jpg', phone: null, area: null },
   ],
   services: [
     {

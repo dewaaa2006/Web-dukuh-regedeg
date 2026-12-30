@@ -1280,19 +1280,17 @@ function renderPengurus() {
         <span class="org-role">${escapeHtml(role)}</span>
         <h3 class="org-name">${escapeHtml(name || 'Belum diisi [PLACEHOLDER]')}</h3>
         ${area ? `<p class="org-area">${escapeHtml(area)}</p>` : ''}
-        <div class="org-actions">
-          ${
-            wa
-              ? `<a class="pill-btn pill-btn-navy" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`
-              : '<span class="org-pending">Kontak menyusul</span>'
-          }
-        </div>
+        ${
+          wa
+            ? `<div class="org-actions"><a class="pill-btn pill-btn-navy" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>`
+            : ''
+        }
       </article>
     `;
   };
 
   const dukuh = padukuhan.dukuh;
-  const midRoles = padukuhan.rt.filter((item) => item.label === 'Ketua RW');
+  const midRoles = padukuhan.rt.filter((item) => item.label.startsWith('Ketua RW'));
   const rtRoles = padukuhan.rt.filter((item) => item.label.startsWith('RT '));
 
   root.innerHTML = `
