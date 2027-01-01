@@ -2369,14 +2369,14 @@ a.quick-icon-item:hover .quick-icon-svg {
   grid-template-columns: 1fr;
 }
 
-.org-tier-rt {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
 .org-stem {
   width: 2px;
   height: 28px;
   background: rgba(250, 248, 243, 0.45);
+}
+
+.org-stem-short {
+  height: 20px;
 }
 
 .org-tier-label {
@@ -2389,7 +2389,83 @@ a.quick-icon-item:hover .quick-icon-svg {
   text-transform: uppercase;
   padding: 6px 14px;
   border-radius: 999px;
-  margin-bottom: 14px;
+}
+
+.org-rt-tree {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.org-rt-row {
+  position: relative;
+  width: 100%;
+  display: grid;
+}
+
+.org-rt-row-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-top: 22px;
+}
+
+.org-rt-row-pair::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  background: rgba(250, 248, 243, 0.45);
+}
+
+.org-rt-row-pair.has-next {
+  padding-bottom: 24px;
+}
+
+.org-rt-row-pair.has-next::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(250, 248, 243, 0.45);
+}
+
+.org-rt-row-single {
+  grid-template-columns: minmax(0, 260px);
+  justify-content: center;
+  padding-top: 22px;
+}
+
+.org-rt-row-single::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 22px;
+  transform: translateX(-50%);
+  background: rgba(250, 248, 243, 0.45);
+}
+
+.org-rt-row-pair .org-node {
+  position: relative;
+  padding: 0 10px 6px;
+}
+
+.org-rt-row-pair .org-node::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 2px;
+  height: 22px;
+  transform: translateX(-50%);
+  background: rgba(250, 248, 243, 0.45);
 }
 
 .org-node {
@@ -2489,18 +2565,22 @@ a.quick-icon-item:hover .quick-icon-svg {
   color: rgba(250, 248, 243, 0.65);
 }
 
-@media (max-width: 960px) {
-  .org-tier-rt {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 480px) {
+  .org-avatar {
+    width: 96px;
+    height: 144px;
+  }
+
+  .org-node-dukuh .org-avatar {
+    width: 116px;
+    height: 174px;
+  }
+
+  .org-name {
+    font-size: 14px;
   }
 }
 
-@media (max-width: 560px) {
-  .org-tier-mid,
-  .org-tier-rt {
-    grid-template-columns: 1fr;
-  }
-}
 
 
 

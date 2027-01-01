@@ -1327,17 +1327,31 @@ function renderPengurus() {
     }
 
     <div class="org-tier-label">Ketua Rukun Tetangga (RT)</div>
-    <div class="org-tier org-tier-rt">
-      ${rtRoles
-        .map((item) =>
-          renderNode({
-            role: item.label,
-            name: item.name,
-            photo: item.photo,
-            phone: item.phone,
-            area: item.area,
-          }),
-        )
+    <div class="org-stem org-stem-short" aria-hidden="true"></div>
+    <div class="org-rt-tree">
+      ${[rtRoles.slice(0, 2), rtRoles.slice(2, 4), rtRoles.slice(4)]
+        .filter((row) => row.length > 0)
+        .map((row, idx, allRows) => {
+          const isPair = row.length === 2;
+          const hasNext = idx < allRows.length - 1;
+          return `
+            <div class="org-rt-row ${isPair ? 'org-rt-row-pair' : 'org-rt-row-single'} ${
+              hasNext ? 'has-next' : ''
+            }">
+              ${row
+                .map((item) =>
+                  renderNode({
+                    role: item.label,
+                    name: item.name,
+                    photo: item.photo,
+                    phone: item.phone,
+                    area: item.area,
+                  }),
+                )
+                .join('')}
+            </div>
+          `;
+        })
         .join('')}
     </div>
   `;
